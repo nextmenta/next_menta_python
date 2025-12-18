@@ -1,0 +1,694 @@
+{% extends "base.html" %}
+
+{% block title %}Services - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section - EPAM Style -->
+<section class="relative bg-white pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+    <!-- Subtle Background Pattern -->
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0); background-size: 40px 40px;"></div>
+    
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-8" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-2 text-sm">
+                        <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li class="text-gray-900 font-medium">Services</li>
+                    </ol>
+                </nav>
+                
+                <!-- Hero Content -->
+                <div class="space-y-6">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                        Comprehensive Digital Solutions
+                    </h1>
+                    
+                    <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-3xl font-light">
+                        End-to-end digital transformation services that help enterprises innovate, scale, and succeed in the digital age.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Stats -->
+<section class="py-16 bg-white border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">35+</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Service Offerings</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">8</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Service Categories</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">500+</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Projects Delivered</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">50+</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Countries Served</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Service Categories -->
+<section id="services" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                    Our Service Offerings
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Comprehensive solutions across strategy, engineering, cloud, AI, cybersecurity, and more
+                </p>
+            </div>
+
+            <!-- Strategy & Consulting -->
+            <div class="mb-16">
+                <div class="bg-white border border-gray-200 p-8 lg:p-12">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+                        <div class="flex items-center gap-6">
+                            <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">Strategy & Consulting</h3>
+                                <p class="text-gray-600 text-lg">4 specialized services</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'services:strategy_consulting' %}" class="px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            View All
+                        </a>
+                    </div>
+                    <p class="text-gray-700 mb-8 text-lg leading-relaxed max-w-4xl">
+                        Transform your business with strategic insights, digital transformation roadmaps, and expert consulting services. Our consultants help you navigate complex challenges and achieve sustainable growth.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <a href="{% url 'services:strategy_consulting' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Strategy Consulting</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Strategic planning and business transformation guidance</p>
+                        </a>
+                        <a href="{% url 'services:digital_transformation' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Digital Transformation</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">End-to-end digital transformation strategies</p>
+                        </a>
+                        <a href="{% url 'services:business_consulting' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Business Consulting</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Expert business advisory and optimization</p>
+                        </a>
+                        <a href="{% url 'services:enterprise_architecture' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Enterprise Architecture</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Design and optimize enterprise IT architecture</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Engineering & Development -->
+            <div class="mb-16">
+                <div class="bg-white border border-gray-200 p-8 lg:p-12">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+                        <div class="flex items-center gap-6">
+                            <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">Engineering & Development</h3>
+                                <p class="text-gray-600 text-lg">5 specialized services</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'services:engineering' %}" class="px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            View All
+                        </a>
+                    </div>
+                    <p class="text-gray-700 mb-8 text-lg leading-relaxed max-w-4xl">
+                        Build scalable, high-performance software solutions with modern engineering practices and cutting-edge technologies. From custom development to platform engineering, we deliver excellence.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                        <a href="{% url 'services:engineering' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Engineering</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Full-stack engineering solutions</p>
+                        </a>
+                        <a href="{% url 'services:software_development' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Software Development</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Custom software solutions</p>
+                        </a>
+                        <a href="{% url 'services:platform_engineering' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Platform Engineering</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Build scalable platforms</p>
+                        </a>
+                        <a href="{% url 'services:qa_testing' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">QA & Testing</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Quality assurance and testing</p>
+                        </a>
+                        <a href="{% url 'services:devops_engineering' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">DevOps Engineering</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">CI/CD and automation</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cloud Solutions -->
+            <div class="mb-16">
+                <div class="bg-white border border-gray-200 p-8 lg:p-12">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+                        <div class="flex items-center gap-6">
+                            <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3v-6" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">Cloud Solutions</h3>
+                                <p class="text-gray-600 text-lg">4 specialized services</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'services:cloud_services' %}" class="px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            View All
+                        </a>
+                    </div>
+                    <p class="text-gray-700 mb-8 text-lg leading-relaxed max-w-4xl">
+                        Accelerate your cloud journey with migration, optimization, and native cloud development services. Leverage AWS, Azure, and GCP to scale efficiently.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <a href="{% url 'services:cloud_services' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3v-6" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Cloud Services</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Comprehensive cloud solutions</p>
+                        </a>
+                        <a href="{% url 'services:cloud_migration' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Cloud Migration</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Seamless cloud migration</p>
+                        </a>
+                        <a href="{% url 'services:cloud_native' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Cloud Native</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Native cloud applications</p>
+                        </a>
+                        <a href="{% url 'services:cloud_security' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Cloud Security</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Secure cloud infrastructure</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI & Data Analytics -->
+            <div class="mb-16">
+                <div class="bg-white border border-gray-200 p-8 lg:p-12">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+                        <div class="flex items-center gap-6">
+                            <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">AI & Data Analytics</h3>
+                                <p class="text-gray-600 text-lg">5 specialized services</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'services:ai_data' %}" class="px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            View All
+                        </a>
+                    </div>
+                    <p class="text-gray-700 mb-8 text-lg leading-relaxed max-w-4xl">
+                        Harness the power of artificial intelligence and data analytics to drive intelligent decision-making. Transform data into actionable insights with advanced ML and analytics.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                        <a href="{% url 'services:ai_data' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">AI & Data</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">AI-powered solutions</p>
+                        </a>
+                        <a href="{% url 'services:machine_learning' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Machine Learning</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">ML models and algorithms</p>
+                        </a>
+                        <a href="{% url 'services:data_engineering' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Data Engineering</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Data pipelines and ETL</p>
+                        </a>
+                        <a href="{% url 'services:analytics' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Analytics</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Business intelligence & analytics</p>
+                        </a>
+                        <a href="{% url 'services:automation_rpa' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Automation & RPA</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Process automation solutions</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cybersecurity -->
+            <div class="mb-16">
+                <div class="bg-white border border-gray-200 p-8 lg:p-12">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+                        <div class="flex items-center gap-6">
+                            <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">Cybersecurity</h3>
+                                <p class="text-gray-600 text-lg">4 specialized services</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'services:cyber_security' %}" class="px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            View All
+                        </a>
+                    </div>
+                    <p class="text-gray-700 mb-8 text-lg leading-relaxed max-w-4xl">
+                        Protect your organization with comprehensive security solutions, threat detection, and risk management. Stay ahead of cyber threats with our advanced security services.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <a href="{% url 'services:cyber_security' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Cybersecurity</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Comprehensive security solutions</p>
+                        </a>
+                        <a href="{% url 'services:risk_management' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Risk Management</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Security risk assessment</p>
+                        </a>
+                        <a href="{% url 'services:threat_detection' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Threat Detection</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Advanced threat monitoring</p>
+                        </a>
+                        <a href="{% url 'services:identity_access' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Identity & Access</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">IAM and access control</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design & Experience -->
+            <div class="mb-16">
+                <div class="bg-white border border-gray-200 p-8 lg:p-12">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+                        <div class="flex items-center gap-6">
+                            <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">Design & Experience</h3>
+                                <p class="text-gray-600 text-lg">4 specialized services</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'services:customer_experience' %}" class="px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            View All
+                        </a>
+                    </div>
+                    <p class="text-gray-700 mb-8 text-lg leading-relaxed max-w-4xl">
+                        Create exceptional user experiences with human-centered design and customer experience strategies. Design products that users love and businesses value.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <a href="{% url 'services:customer_experience' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Customer Experience</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">CX strategy and design</p>
+                        </a>
+                        <a href="{% url 'services:ux_design' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">UX Design</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">User experience design</p>
+                        </a>
+                        <a href="{% url 'services:product_design' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Product Design</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">End-to-end product design</p>
+                        </a>
+                        <a href="{% url 'services:branding' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Branding</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Brand identity and strategy</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Managed Services -->
+            <div class="mb-16">
+                <div class="bg-white border border-gray-200 p-8 lg:p-12">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+                        <div class="flex items-center gap-6">
+                            <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">Managed Services</h3>
+                                <p class="text-gray-600 text-lg">4 specialized services</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'services:managed_services' %}" class="px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            View All
+                        </a>
+                    </div>
+                    <p class="text-gray-700 mb-8 text-lg leading-relaxed max-w-4xl">
+                        Ensure continuous operations with 24/7 support, monitoring, and management services. Focus on your core business while we handle your IT infrastructure.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <a href="{% url 'services:managed_services' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Managed Services</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">24/7 IT management</p>
+                        </a>
+                        <a href="{% url 'services:it_support' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">IT Support</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Help desk and support</p>
+                        </a>
+                        <a href="{% url 'services:infrastructure_management' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Infrastructure Management</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Infrastructure monitoring</p>
+                        </a>
+                        <a href="{% url 'services:application_support' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Application Support</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Application maintenance</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emerging Technologies -->
+            <div class="mb-16">
+                <div class="bg-white border border-gray-200 p-8 lg:p-12">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+                        <div class="flex items-center gap-6">
+                            <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">Emerging Technologies</h3>
+                                <p class="text-gray-600 text-lg">5 specialized services</p>
+                            </div>
+                        </div>
+                        <a href="{% url 'services:emerging_tech' %}" class="px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            View All
+                        </a>
+                    </div>
+                    <p class="text-gray-700 mb-8 text-lg leading-relaxed max-w-4xl">
+                        Explore the future with cutting-edge technologies including blockchain, IoT, metaverse, and robotics. Stay ahead with innovative solutions.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                        <a href="{% url 'services:emerging_tech' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Emerging Tech</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Next-gen technologies</p>
+                        </a>
+                        <a href="{% url 'services:blockchain' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Blockchain</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Blockchain solutions</p>
+                        </a>
+                        <a href="{% url 'services:iot' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">IoT</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Internet of Things</p>
+                        </a>
+                        <a href="{% url 'services:metaverse' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Metaverse</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Virtual world solutions</p>
+                        </a>
+                        <a href="{% url 'services:robotics' %}" class="group bg-gray-50 p-6 border border-gray-200 hover:border-gray-900">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-2">Robotics</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed">Robotic automation</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Our Services -->
+<section class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                    Why Choose NextMenta Services
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We deliver exceptional value through expertise, innovation, and commitment to your success
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Proven Expertise</h3>
+                    <p class="text-gray-600 leading-relaxed">15+ years of experience delivering successful projects across industries</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Innovation First</h3>
+                    <p class="text-gray-600 leading-relaxed">Cutting-edge technologies and methodologies to stay ahead</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Global Team</h3>
+                    <p class="text-gray-600 leading-relaxed">1000+ experts across 50+ countries ready to serve you</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">24/7 Support</h3>
+                    <p class="text-gray-600 leading-relaxed">Round-the-clock support to ensure your operations never stop</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 lg:py-28 bg-white border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Ready to Transform Your Business?
+            </h2>
+            <p class="text-xl sm:text-2xl text-gray-600 mb-12 max-w-2xl mx-auto">
+                Let's discuss how our comprehensive services can help you achieve your digital transformation goals.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'home:contact' %}" class="px-10 py-5 bg-gray-900 text-white rounded-md font-bold text-lg hover:bg-gray-800">
+                    Contact Us Today
+                </a>
+                <a href="{% url 'insights:case_studies' %}" class="px-10 py-5 bg-white text-gray-900 rounded-md font-bold text-lg border-2 border-gray-900 hover:bg-gray-50">
+                    View Case Studies
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}Accessibility - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0); background-size: 40px 40px;"></div>
+    
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-8" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-2 text-sm">
+                        <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li class="text-gray-900 font-medium">Accessibility</li>
+                    </ol>
+                </nav>
+                
+                <!-- Hero Content -->
+                <div class="space-y-6">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                        Accessibility Statement
+                    </h1>
+                    
+                    <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-3xl font-light">
+                        Last Updated: January 2025
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Accessibility Content -->
+<section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto prose prose-lg max-w-none">
+            
+            <div class="space-y-12">
+                <!-- Commitment -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Commitment to Accessibility</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        NextMenta, Inc. is committed to ensuring digital accessibility for people with disabilities. We are continually improving the user experience for everyone and applying the relevant accessibility standards to achieve these goals.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        We aim to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 level AA standards, which explains how to make web content more accessible for people with disabilities and user-friendly for everyone.
+                    </p>
+                </div>
+
+                <!-- Standards -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Accessibility Standards</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Our website strives to meet the following accessibility standards:
+                    </p>
+                    <ul class="list-disc pl-6 space-y-2 text-gray-700 mb-4">
+                        <li><strong>WCAG 2.1 Level AA:</strong> We aim to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA</li>
+                        <li><strong>Section 508:</strong> Compliance with Section 508 of the Rehabilitation Act</li>
+                        <li><strong>ADA Compliance:</strong> Following the Americans with Disabilities Act (ADA) guidelines</li>
+                    </ul>
+                </div>
+
+                <!-- Measures -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Measures to Support Accessibility</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        NextMenta takes the following measures to ensure accessibility:
+                    </p>
+                    <ul class="list-disc pl-6 space-y-2 text-gray-700 mb-4">
+                        <li>Include accessibility as part of our mission statement</li>
+                        <li>Integrate accessibility into our procurement practices</li>
+                        <li>Assign clear accessibility goals and responsibilities</li>
+                        <li>Employ formal accessibility quality assurance methods</li>
+                        <li>Provide continual accessibility training for our staff</li>
+                    </ul>
+                </div>
+
+                <!-- Features -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Accessibility Features</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Our website includes the following accessibility features:
+                    </p>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3 mt-6">Keyboard Navigation</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Our website can be navigated using only a keyboard. All interactive elements are accessible via keyboard shortcuts and tab navigation.
+                    </p>
+
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3 mt-6">Screen Reader Compatibility</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        We use semantic HTML and ARIA labels to ensure compatibility with screen readers and other assistive technologies.
+                    </p>
+
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3 mt-6">Alt Text for Images</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        All images on our website include descriptive alt text to provide context for users who cannot see the images.
+                    </p>
+
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3 mt-6">Color Contrast</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        We maintain sufficient color contrast ratios between text and background colors to ensure readability for users with visual impairments.
+                    </p>
+
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3 mt-6">Text Resizing</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Our website supports browser text resizing up to 200% without loss of functionality or content.
+                    </p>
+
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-3 mt-6">Form Labels</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        All form fields are properly labeled and associated with their labels to assist screen reader users.
+                    </p>
+                </div>
+
+                <!-- Known Issues -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Known Accessibility Issues</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Despite our best efforts to ensure accessibility, there may be some limitations. We are aware of the following areas and are working to address them:
+                    </p>
+                    <ul class="list-disc pl-6 space-y-2 text-gray-700 mb-4">
+                        <li>Some third-party content may not be fully accessible</li>
+                        <li>Older PDF documents may not be fully accessible</li>
+                        <li>Some interactive elements may require additional keyboard navigation improvements</li>
+                    </ul>
+                    <p class="text-gray-700 leading-relaxed">
+                        We are actively working to address these issues and improve the accessibility of our website.
+                    </p>
+                </div>
+
+                <!-- Feedback -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Feedback and Contact</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        We welcome your feedback on the accessibility of the NextMenta website. If you encounter accessibility barriers, please let us know:
+                    </p>
+                    <ul class="list-disc pl-6 space-y-2 text-gray-700 mb-4">
+                        <li>Email: <a href="mailto:accessibility@nextmenta.com" class="text-gray-900 hover:text-gray-700 underline">accessibility@nextmenta.com</a></li>
+                        <li>Phone: <a href="tel:+1234567890" class="text-gray-900 hover:text-gray-700 underline">+1 (234) 567-8900</a></li>
+                        <li>Postal Address: 123 Innovation Drive, New York, NY 10001, United States</li>
+                    </ul>
+                    <p class="text-gray-700 leading-relaxed">
+                        We try to respond to feedback within 5 business days.
+                    </p>
+                </div>
+
+                <!-- Assessment -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Assessment Approach</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        NextMenta assessed the accessibility of our website by the following approaches:
+                    </p>
+                    <ul class="list-disc pl-6 space-y-2 text-gray-700 mb-4">
+                        <li>Self-evaluation using automated accessibility testing tools</li>
+                        <li>Manual testing with assistive technologies</li>
+                        <li>External accessibility audits</li>
+                        <li>User testing with people with disabilities</li>
+                    </ul>
+                </div>
+
+                <!-- Updates -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Updates to This Statement</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        We will review and update this accessibility statement regularly. This statement was last updated on January 2025.
+                    </p>
+                </div>
+
+                <!-- Contact Information -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Contact Information</h2>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <p class="text-gray-700 mb-2"><strong>NextMenta, Inc.</strong></p>
+                        <p class="text-gray-700 mb-2">123 Innovation Drive</p>
+                        <p class="text-gray-700 mb-2">New York, NY 10001</p>
+                        <p class="text-gray-700 mb-2">United States</p>
+                        <p class="text-gray-700 mb-2">Email: <a href="mailto:accessibility@nextmenta.com" class="text-gray-900 hover:text-gray-700 underline">accessibility@nextmenta.com</a></p>
+                        <p class="text-gray-700">Phone: <a href="tel:+1234567890" class="text-gray-900 hover:text-gray-700 underline">+1 (234) 567-8900</a></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+

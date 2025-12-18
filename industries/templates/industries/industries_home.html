@@ -1,0 +1,559 @@
+{% extends "base.html" %}
+
+{% block title %}Industries - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
+    <!-- Subtle dot pattern overlay -->
+    <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-5xl mx-auto text-center">
+            <nav class="flex justify-center mb-6" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-2 text-sm">
+                    <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900 transition-colors">Home</a></li>
+                    <li><span class="mx-2 text-gray-400">/</span></li>
+                    <li class="text-gray-900 font-medium">Industries</li>
+                </ol>
+            </nav>
+
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-tight tracking-tight mb-6">
+                Industries
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-10">
+                We serve diverse industries with specialized expertise, delivering tailored solutions that drive innovation and growth across sectors.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Industries Overview -->
+<section class="py-20 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Industries We Serve
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl">
+                    Expertise across diverse sectors and market segments
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 lg:gap-6">
+                <!-- Financial Services -->
+                <a href="{% url 'industries:financial_services' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🏦</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Financial Services</h3>
+                </a>
+
+                <!-- Healthcare -->
+                <a href="{% url 'industries:healthcare' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🏥</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Healthcare</h3>
+                </a>
+
+                <!-- Retail -->
+                <a href="{% url 'industries:retail' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🛍️</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Retail</h3>
+                </a>
+
+                <!-- Manufacturing -->
+                <a href="{% url 'industries:manufacturing' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🏭</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Manufacturing</h3>
+                </a>
+
+                <!-- Energy -->
+                <a href="{% url 'industries:energy' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Energy</h3>
+                </a>
+
+                <!-- Education -->
+                <a href="{% url 'industries:education' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🎓</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Education</h3>
+                </a>
+
+                <!-- Media & Entertainment -->
+                <a href="{% url 'industries:media_entertainment' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🎬</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Media & Entertainment</h3>
+                </a>
+
+                <!-- Transportation -->
+                <a href="{% url 'industries:transportation' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🚚</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Transportation</h3>
+                </a>
+
+                <!-- Government -->
+                <a href="{% url 'industries:government' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🏛️</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Government</h3>
+                </a>
+
+                <!-- Technology -->
+                <a href="{% url 'industries:software_hightech' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">💻</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Technology</h3>
+                </a>
+
+                <!-- Real Estate -->
+                <a href="{% url 'industries:real_estate' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🏢</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Real Estate</h3>
+                </a>
+
+                <!-- Agriculture -->
+                <a href="{% url 'industries:agriculture' %}" class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🌾</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Agriculture</h3>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Industry Categories Detail -->
+<section class="py-20 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Industry Categories
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl">
+                    Explore our industry expertise organized by sector
+                </p>
+            </div>
+
+            <div class="space-y-12 lg:space-y-16">
+                <!-- Consumer & Retail -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🛍️</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Consumer & Retail</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Transform consumer experiences and retail operations with innovative digital solutions and omnichannel strategies.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'industries:consumer' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Consumer</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:retail' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Retail</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:ecommerce' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">E-commerce</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Financial -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🏦</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Financial</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Enable digital transformation in financial services with secure, compliant, and innovative technology solutions.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'industries:financial_services' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Financial Services</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:banking' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Banking</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:insurance' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Insurance</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Healthcare -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🏥</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Healthcare</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Improve patient outcomes and operational efficiency with healthcare technology solutions and digital health innovations.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'industries:healthcare' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Healthcare</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:life_sciences' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Life Sciences</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:pharmaceuticals' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Pharmaceuticals</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Media & Entertainment -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🎬</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Media & Entertainment</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Create engaging content experiences and transform media operations with cutting-edge technology solutions.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'industries:telecom_media' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Telecom & Media</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:media_entertainment' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Media & Entertainment</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:gaming_esports' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Gaming & Esports</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Manufacturing -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🏭</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Manufacturing</h3>
+                            <p class="text-sm text-gray-500 mt-1">4 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Drive Industry 4.0 transformation with smart manufacturing, automation, and IoT solutions.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <a href="{% url 'industries:manufacturing' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Manufacturing</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:automotive' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Automotive</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:aerospace' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Aerospace</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:industrial_iot' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Industrial IoT</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Energy -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">⚡</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Energy</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Enable sustainable energy solutions and optimize operations with smart grid and renewable energy technologies.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'industries:energy' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Energy</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:utilities' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Utilities</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:sustainability' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Sustainability</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Transport & Logistics -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🚚</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Transport & Logistics</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Optimize supply chains and transportation networks with intelligent logistics and mobility solutions.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'industries:travel_hospitality' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Travel & Hospitality</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:transportation' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Transportation</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:logistics_supply_chain' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Logistics & Supply Chain</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Public Sector -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🏛️</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Public Sector</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Modernize public services and improve citizen engagement with secure, scalable government technology solutions.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'industries:public_sector' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Public Sector</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:government' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Government</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:education' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Education</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Technology -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">💻</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Technology</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Accelerate innovation in technology companies with cutting-edge software solutions and digital platforms.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'industries:software_hightech' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Software & High-Tech</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:electronics' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Electronics</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:saas' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">SaaS</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Real Estate -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🏢</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Real Estate</h3>
+                            <p class="text-sm text-gray-500 mt-1">2 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Transform real estate operations with proptech solutions, smart buildings, and digital property management.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a href="{% url 'industries:real_estate' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Real Estate</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:construction' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Construction</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Food & Agriculture -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🌾</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Food & Agriculture</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 industries</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Enhance food production, supply chain efficiency, and agricultural sustainability with digital solutions.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'industries:agriculture' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Agriculture</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:food_beverage' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Food & Beverage</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'industries:cpg' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">CPG</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Nonprofit -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">🤝</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Nonprofit</h3>
+                            <p class="text-sm text-gray-500 mt-1">1 industry</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Empower nonprofit organizations with technology solutions that maximize impact and operational efficiency.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'industries:nonprofit' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Nonprofit & NGOs</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Ready to Transform Your Industry?</h2>
+            <p class="text-lg sm:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                Let's discuss how our industry expertise can help you achieve your business goals.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'home:contact' %}" class="inline-flex items-center justify-center px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    Contact Us
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+                <a href="{% url 'insights:case_studies' %}" class="inline-flex items-center justify-center px-8 py-4 bg-white text-gray-900 rounded-md font-semibold border-2 border-gray-900 hover:bg-gray-50">
+                    View Case Studies
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

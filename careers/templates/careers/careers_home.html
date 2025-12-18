@@ -1,0 +1,650 @@
+{% extends "base.html" %}
+
+{% block title %}Careers - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section - EPAM Style -->
+<section class="relative bg-white pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+    <!-- Subtle Background Pattern -->
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0); background-size: 40px 40px;"></div>
+    
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8">
+                    <nav class="flex items-center space-x-2 text-sm mb-4" aria-label="Breadcrumb">
+                        <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a>
+                        <span class="text-gray-400">/</span>
+                        <span class="text-gray-900 font-medium">Careers</span>
+                    </nav>
+                    
+                    <div class="space-y-6">
+                        <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                            Build Your Future Here
+                        </h1>
+                        
+                        <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-2xl font-light">
+                            Join a global team of innovators transforming businesses through cutting-edge technology and creative solutions.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-4 pt-4">
+                            <a href="{% url 'careers:jobs' %}" class="px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                                Explore Open Roles
+                            </a>
+                            <a href="{% url 'careers:life_at_company' %}" class="px-8 py-4 bg-white text-gray-900 rounded-md font-semibold border-2 border-gray-900 hover:bg-gray-50">
+                                Life at NextMenta
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content - Search -->
+                <div class="bg-gray-50 border border-gray-200 p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Find Your Perfect Role</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-900 mb-2">Search Jobs</label>
+                            <div class="relative">
+                                <input type="text" placeholder="Job title, keywords..." class="w-full px-4 py-3 bg-white border border-gray-300 rounded-md text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-gray-900 focus:border-gray-900 outline-none">
+                                <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-900 mb-2">Location</label>
+                                <select class="w-full px-4 py-3 bg-white border border-gray-300 rounded-md text-gray-900 focus:ring-2 focus:ring-gray-900 focus:border-gray-900 outline-none">
+                                    <option>All Locations</option>
+                                    <option>Remote</option>
+                                    <option>New York, USA</option>
+                                    <option>London, UK</option>
+                                    <option>Singapore</option>
+                                    <option>Berlin, Germany</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-900 mb-2">Department</label>
+                                <select class="w-full px-4 py-3 bg-white border border-gray-300 rounded-md text-gray-900 focus:ring-2 focus:ring-gray-900 focus:border-gray-900 outline-none">
+                                    <option>All Departments</option>
+                                    <option>Engineering</option>
+                                    <option>Design</option>
+                                    <option>Consulting</option>
+                                    <option>Sales & Marketing</option>
+                                    <option>Operations</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full px-6 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            Search 100+ Open Positions
+                        </button>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-gray-200">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-900">100+</div>
+                            <div class="text-xs text-gray-600 mt-1">Open Roles</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-900">50+</div>
+                            <div class="text-xs text-gray-600 mt-1">Countries</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gray-900">1000+</div>
+                            <div class="text-xs text-gray-600 mt-1">Team Members</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Jobs Section -->
+<section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-12">
+                <div>
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
+                        Open Positions
+                    </h2>
+                    <p class="text-xl text-gray-600">
+                        Discover roles that match your skills and ambitions
+                    </p>
+                </div>
+                <a href="{% url 'careers:jobs' %}" class="hidden lg:flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    View All Jobs
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Job Card 1 -->
+                <a href="{% url 'careers:jobs' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg>
+                        </div>
+                        <span class="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-md text-xs font-bold">Full-time</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Senior Software Engineer</h3>
+                    <div class="flex flex-wrap items-center gap-3 mb-4 text-sm text-gray-600">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            Remote
+                        </span>
+                        <span class="text-gray-300">•</span>
+                        <span>Engineering</span>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Build scalable, high-performance applications using modern technologies and best practices in a collaborative environment.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-gray-900">$120K - $180K</span>
+                        <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                            Apply Now
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Job Card 2 -->
+                <a href="{% url 'careers:jobs' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                            </svg>
+                        </div>
+                        <span class="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-md text-xs font-bold">Full-time</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Senior UX Designer</h3>
+                    <div class="flex flex-wrap items-center gap-3 mb-4 text-sm text-gray-600">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            New York, USA
+                        </span>
+                        <span class="text-gray-300">•</span>
+                        <span>Design</span>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Create exceptional user experiences and design innovative interfaces for enterprise applications and digital products.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-gray-900">$100K - $150K</span>
+                        <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                            Apply Now
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Job Card 3 -->
+                <a href="{% url 'careers:jobs' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <span class="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-md text-xs font-bold">Contract</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Business Strategy Consultant</h3>
+                    <div class="flex flex-wrap items-center gap-3 mb-4 text-sm text-gray-600">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            London, UK
+                        </span>
+                        <span class="text-gray-300">•</span>
+                        <span>Consulting</span>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Help Fortune 500 companies transform their business with strategic insights and innovative solutions.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-gray-900">$130K - $200K</span>
+                        <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                            Apply Now
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="{% url 'careers:jobs' %}" class="inline-flex items-center px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    View All 100+ Open Positions
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Join Us Section -->
+<section class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                    Why You'll Love Working Here
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We're building more than a company—we're building a community of innovators
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white border border-gray-200 p-8">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Continuous Learning</h3>
+                    <p class="text-gray-600 leading-relaxed">Access to premium training programs, certifications, conferences, and a $5,000 annual learning budget to fuel your growth.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-8">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Inclusive Culture</h3>
+                    <p class="text-gray-600 leading-relaxed">Work in a diverse, inclusive environment where every voice matters and collaboration drives innovation.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-8">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Global Impact</h3>
+                    <p class="text-gray-600 leading-relaxed">Work with clients across 50+ countries and explore relocation opportunities to expand your horizons.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-8">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Top Benefits</h3>
+                    <p class="text-gray-600 leading-relaxed">Comprehensive health coverage, 401(k) matching, generous PTO, and wellness programs to keep you healthy and happy.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-8">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Work-Life Balance</h3>
+                    <p class="text-gray-600 leading-relaxed">Flexible schedules, remote work options, and 25+ days of PTO to maintain a healthy work-life balance.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-8">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Cutting-Edge Tech</h3>
+                    <p class="text-gray-600 leading-relaxed">Work with the latest technologies, tools, and methodologies on innovative projects that shape the future.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Career Paths Section -->
+<section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                    Find Your Path
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Explore diverse career opportunities across our key departments
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <a href="{% url 'careers:engineering_careers' %}" class="group bg-gray-900 p-10 text-white border border-gray-900">
+                    <div class="w-20 h-20 bg-white rounded-md flex items-center justify-center mb-8">
+                        <svg class="w-10 h-10 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Engineering</h3>
+                    <p class="text-white/90 mb-6 text-lg leading-relaxed">Build innovative software solutions and work with cutting-edge technologies in a collaborative environment.</p>
+                    <div class="flex items-center gap-2 text-white/80 font-semibold">
+                        <span>Explore Roles</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="{% url 'careers:design_careers' %}" class="group bg-gray-900 p-10 text-white border border-gray-900">
+                    <div class="w-20 h-20 bg-white rounded-md flex items-center justify-center mb-8">
+                        <svg class="w-10 h-10 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Design</h3>
+                    <p class="text-white/90 mb-6 text-lg leading-relaxed">Create beautiful and intuitive user experiences that delight users and drive business results.</p>
+                    <div class="flex items-center gap-2 text-white/80 font-semibold">
+                        <span>Explore Roles</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="{% url 'careers:consulting_careers' %}" class="group bg-gray-900 p-10 text-white border border-gray-900">
+                    <div class="w-20 h-20 bg-white rounded-md flex items-center justify-center mb-8">
+                        <svg class="w-10 h-10 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Consulting</h3>
+                    <p class="text-white/90 mb-6 text-lg leading-relaxed">Help Fortune 500 companies solve complex business challenges with strategic insights and innovative solutions.</p>
+                    <div class="flex items-center gap-2 text-white/80 font-semibold">
+                        <span>Explore Roles</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Showcase -->
+<section class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-8">
+                        Comprehensive Benefits Package
+                    </h2>
+                    <p class="text-xl text-gray-600 mb-10 leading-relaxed">
+                        We invest in our team's well-being and success with a comprehensive benefits package designed to support you both personally and professionally.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Health & Wellness</h3>
+                                <p class="text-gray-600">100% health, dental, and vision coverage for you and your family, plus wellness programs and gym memberships.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Retirement & Financial</h3>
+                                <p class="text-gray-600">401(k) with 6% company matching, stock options, and financial planning resources.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Professional Development</h3>
+                                <p class="text-gray-600">$5,000 annual learning budget, certifications, conference attendance, and mentorship programs.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Work-Life Balance</h3>
+                                <p class="text-gray-600">25+ days PTO, flexible schedules, remote work options, and paid parental leave.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <a href="{% url 'careers:benefits' %}" class="inline-flex items-center px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            View All Benefits
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-white border border-gray-200 p-8 text-center">
+                        <div class="text-5xl font-bold text-gray-900 mb-2">25+</div>
+                        <div class="text-gray-600">Days PTO</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 p-8 text-center">
+                        <div class="text-5xl font-bold text-gray-900 mb-2">100%</div>
+                        <div class="text-gray-600">Health Coverage</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 p-8 text-center">
+                        <div class="text-5xl font-bold text-gray-900 mb-2">$5K</div>
+                        <div class="text-gray-600">Learning Budget</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 p-8 text-center">
+                        <div class="text-5xl font-bold text-gray-900 mb-2">6%</div>
+                        <div class="text-gray-600">401(k) Match</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Hiring Process -->
+<section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                    Simple & Transparent
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Our streamlined process is designed to help you succeed
+                </p>
+            </div>
+
+            <div class="relative">
+                <!-- Connection Line -->
+                <div class="hidden lg:block absolute top-24 left-0 right-0 h-1 bg-gray-200"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="relative text-center">
+                        <div class="relative z-10 w-24 h-24 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-6">
+                            <span class="text-3xl font-bold text-white">1</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Apply</h3>
+                        <p class="text-gray-600">Submit your application and resume through our portal</p>
+                    </div>
+                    
+                    <div class="relative text-center">
+                        <div class="relative z-10 w-24 h-24 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-6">
+                            <span class="text-3xl font-bold text-white">2</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Screening</h3>
+                        <p class="text-gray-600">Initial phone or video call with our talent team</p>
+                    </div>
+                    
+                    <div class="relative text-center">
+                        <div class="relative z-10 w-24 h-24 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-6">
+                            <span class="text-3xl font-bold text-white">3</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Interview</h3>
+                        <p class="text-gray-600">Meet the team and discuss the role in detail</p>
+                    </div>
+                    
+                    <div class="relative text-center">
+                        <div class="relative z-10 w-24 h-24 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-6">
+                            <span class="text-3xl font-bold text-white">4</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Offer</h3>
+                        <p class="text-gray-600">Receive your offer and join our amazing team!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="{% url 'careers:how_we_hire' %}" class="inline-flex items-center px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    Learn More About Our Process
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links Grid -->
+<section class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                    Explore More
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Learn more about life at NextMenta and our programs
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="{% url 'careers:life_at_company' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Life at Company</h3>
+                    <p class="text-gray-600 leading-relaxed">Discover our culture, values, and what makes us unique.</p>
+                </a>
+
+                <a href="{% url 'careers:internships' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Internships</h3>
+                    <p class="text-gray-600 leading-relaxed">Start your career with our internship and graduate programs.</p>
+                </a>
+
+                <a href="{% url 'careers:learning_development' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Learning & Development</h3>
+                    <p class="text-gray-600 leading-relaxed">Grow your skills with our comprehensive development programs.</p>
+                </a>
+
+                <a href="{% url 'careers:remote_work' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Remote Work</h3>
+                    <p class="text-gray-600 leading-relaxed">Work from anywhere with our flexible remote work options.</p>
+                </a>
+
+                <a href="{% url 'careers:global_hiring' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Global Hiring</h3>
+                    <p class="text-gray-600 leading-relaxed">Explore opportunities worldwide and relocation support.</p>
+                </a>
+
+                <a href="{% url 'careers:hiring_events' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Hiring Events</h3>
+                    <p class="text-gray-600 leading-relaxed">Join our career fairs, webinars, and networking events.</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-20 lg:py-28 bg-white border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Ready to Build Your Future?
+            </h2>
+            <p class="text-xl sm:text-2xl text-gray-600 mb-12 max-w-2xl mx-auto">
+                Join a team that's shaping the future of technology. Explore open positions and start your journey today.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'careers:jobs' %}" class="px-10 py-5 bg-gray-900 text-white rounded-md font-bold text-lg hover:bg-gray-800">
+                    Browse All Positions
+                </a>
+                <a href="{% url 'careers:how_we_hire' %}" class="px-10 py-5 bg-white text-gray-900 rounded-md font-bold text-lg border-2 border-gray-900 hover:bg-gray-50">
+                    Learn About Our Process
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

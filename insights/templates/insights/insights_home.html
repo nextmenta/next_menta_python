@@ -1,0 +1,596 @@
+{% extends "base.html" %}
+
+{% block title %}Insights - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
+    <!-- Subtle dot pattern overlay -->
+    <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-5xl mx-auto text-center">
+            <nav class="flex justify-center mb-6" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-2 text-sm">
+                    <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900 transition-colors">Home</a></li>
+                    <li><span class="mx-2 text-gray-400">/</span></li>
+                    <li class="text-gray-900 font-medium">Insights</li>
+                </ol>
+            </nav>
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-tight tracking-tight mb-6">
+                Insights
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-10">
+                Stay ahead with the latest trends, research, and thought leadership from our experts. Explore articles, case studies, reports, and more.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Content -->
+<section class="py-20 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Featured Insights
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl">
+                    Discover our most popular and impactful content
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Featured Large Card -->
+                <a href="{% url 'insights:articles' %}" class="lg:col-span-2 group bg-white border border-gray-200 overflow-hidden hover:border-gray-900">
+                    <div class="relative h-64 lg:h-80 bg-gray-900 overflow-hidden">
+                        <div class="absolute top-6 left-6">
+                            <span class="inline-block bg-white text-gray-900 px-4 py-2 rounded-md text-sm font-semibold">Featured Article</span>
+                        </div>
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <h3 class="text-2xl lg:text-3xl font-bold mb-3">The Future of Digital Transformation in 2024</h3>
+                            <p class="text-gray-300 text-sm lg:text-base mb-4 line-clamp-2">Explore the latest trends and strategies shaping the digital landscape and how enterprises can leverage them.</p>
+                            <div class="flex items-center gap-4 text-sm">
+                                <span class="text-gray-300">January 15, 2024</span>
+                                <span class="text-gray-400">•</span>
+                                <span class="text-gray-300">5 min read</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Side Cards -->
+                <div class="space-y-6">
+                    <a href="{% url 'insights:case_studies' %}" class="group bg-white border border-gray-200 overflow-hidden hover:border-gray-900 block">
+                        <div class="relative h-40 bg-gray-900 overflow-hidden">
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-block bg-white text-gray-900 px-3 py-1 rounded-md text-xs font-semibold">Case Study</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 class="text-lg font-bold mb-1 line-clamp-2">Enterprise Cloud Migration Success</h3>
+                                <p class="text-xs text-gray-300">3 min read</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'insights:tech_trends' %}" class="group bg-white border border-gray-200 overflow-hidden hover:border-gray-900 block">
+                        <div class="relative h-40 bg-gray-900 overflow-hidden">
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-block bg-white text-gray-900 px-3 py-1 rounded-md text-xs font-semibold">Tech Trends</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 class="text-lg font-bold mb-1 line-clamp-2">AI & Machine Learning in 2024</h3>
+                                <p class="text-xs text-gray-300">4 min read</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Content Categories -->
+<section class="py-20 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Browse by Category
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl">
+                    Explore insights organized by content type and topic
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Articles -->
+                <a href="{% url 'insights:articles' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Articles</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-[15px]">In-depth articles on technology, business, and industry trends.</p>
+                    <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                        View Articles
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Case Studies -->
+                <a href="{% url 'insights:case_studies' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Case Studies</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-[15px]">Real-world success stories and project outcomes.</p>
+                    <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                        View Case Studies
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Reports -->
+                <a href="{% url 'insights:reports' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Reports</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-[15px]">Comprehensive research reports and industry analysis.</p>
+                    <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                        View Reports
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Whitepapers -->
+                <a href="{% url 'insights:whitepapers' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Whitepapers</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-[15px]">Expert analysis and strategic insights on key topics.</p>
+                    <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                        View Whitepapers
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Videos -->
+                <a href="{% url 'insights:videos' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Videos</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-[15px]">Watch expert interviews, tutorials, and presentations.</p>
+                    <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                        View Videos
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Podcasts -->
+                <a href="{% url 'insights:podcasts' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Podcasts</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-[15px]">Listen to conversations with industry leaders and experts.</p>
+                    <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                        View Podcasts
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Content -->
+<section class="py-20 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-12">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                        Latest Insights
+                    </h2>
+                    <p class="text-lg text-gray-600">
+                        Stay updated with our most recent content
+                    </p>
+                </div>
+                <a href="{% url 'insights:articles' %}" class="hidden lg:inline-flex items-center text-gray-900 font-semibold">
+                    View All
+                    <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Article 1 -->
+                <a href="{% url 'insights:articles' %}" class="group bg-white border border-gray-200 overflow-hidden hover:border-gray-900">
+                    <div class="relative h-48 bg-gray-900 overflow-hidden">
+                        <div class="absolute top-4 left-4">
+                            <span class="inline-block bg-white text-gray-900 px-3 py-1 rounded-md text-xs font-semibold">Article</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 line-clamp-2">Digital Transformation Strategies for 2024</h3>
+                        <p class="text-gray-600 mb-4 text-sm line-clamp-2">Discover the latest trends and strategies shaping the digital landscape.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                            <span>Jan 15, 2024</span>
+                            <span>•</span>
+                            <span>5 min read</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Article 2 -->
+                <a href="{% url 'insights:case_studies' %}" class="group bg-white border border-gray-200 overflow-hidden hover:border-gray-900">
+                    <div class="relative h-48 bg-gray-900 overflow-hidden">
+                        <div class="absolute top-4 left-4">
+                            <span class="inline-block bg-white text-gray-900 px-3 py-1 rounded-md text-xs font-semibold">Case Study</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 line-clamp-2">Enterprise Cloud Migration Success Story</h3>
+                        <p class="text-gray-600 mb-4 text-sm line-clamp-2">How we helped a Fortune 500 company transform their infrastructure.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                            <span>Jan 10, 2024</span>
+                            <span>•</span>
+                            <span>3 min read</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Article 3 -->
+                <a href="{% url 'insights:tech_trends' %}" class="group bg-white border border-gray-200 overflow-hidden hover:border-gray-900">
+                    <div class="relative h-48 bg-gray-900 overflow-hidden">
+                        <div class="absolute top-4 left-4">
+                            <span class="inline-block bg-white text-gray-900 px-3 py-1 rounded-md text-xs font-semibold">Tech Trends</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 line-clamp-2">AI & Machine Learning in 2024</h3>
+                        <p class="text-gray-600 mb-4 text-sm line-clamp-2">Emerging technologies reshaping industries and creating opportunities.</p>
+                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                            <span>Jan 8, 2024</span>
+                            <span>•</span>
+                            <span>4 min read</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="{% url 'insights:articles' %}" class="inline-flex items-center px-6 py-3.5 bg-white text-gray-900 text-base font-semibold rounded-md border-2 border-gray-900 hover:bg-gray-50">
+                    View All Insights
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Content Types -->
+<section class="py-20 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Explore by Type
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl">
+                    Find content that matches your preferred format
+                </p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Content -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Content</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 types</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Read articles, explore case studies, and browse blog posts covering technology, business, and industry insights.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'insights:articles' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Articles</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:case_studies' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Case Studies</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:blogs' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Blogs</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Resources -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Resources</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 types</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Download comprehensive reports, whitepapers, and eBooks with in-depth analysis and strategic insights.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'insights:reports' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Reports</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:whitepapers' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Whitepapers</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:ebooks' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">eBooks</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tech Insights -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Tech Insights</h3>
+                            <p class="text-sm text-gray-500 mt-1">5 topics</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Deep dive into technology trends, AI, cloud, cybersecurity, and digital transformation insights.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <a href="{% url 'insights:tech_trends' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Tech Trends</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:digital_transformation' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Digital Transformation</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:ai_insights' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">AI Insights</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:cloud_insights' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Cloud Insights</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:cyber_security_insights' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Cybersecurity Insights</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Industry Sectors -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Industry Sectors</h3>
+                            <p class="text-sm text-gray-500 mt-1">5 sectors</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Industry-specific insights and analysis for financial, healthcare, retail, public sector, and more.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <a href="{% url 'insights:industry_insights' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Industry Insights</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:sector_financial' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Financial Sector</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:sector_healthcare' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Healthcare Sector</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:sector_retail' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Retail Sector</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:sector_public' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Public Sector</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Media -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Media</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 types</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Watch videos, listen to podcasts, and join webinars featuring industry experts and thought leaders.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'insights:podcasts' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Podcasts</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:videos' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Videos</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:webinars' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Webinars</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- More -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">More</h3>
+                            <p class="text-sm text-gray-500 mt-1">4 types</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Explore thought leadership, press releases, news, and events to stay informed.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <a href="{% url 'insights:thought_leadership' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Thought Leadership</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:press_releases' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Press Releases</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:news' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">News</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'insights:events' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Events</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter CTA -->
+<section class="py-16 lg:py-24 bg-gray-900">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center text-white">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Stay Updated</h2>
+            <p class="text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Subscribe to our newsletter and get the latest insights delivered to your inbox.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-md text-gray-900 focus:ring-2 focus:ring-white focus:outline-none">
+                <button class="px-8 py-4 bg-white text-gray-900 rounded-md font-semibold hover:bg-gray-50 whitespace-nowrap">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>
+{% endblock %}

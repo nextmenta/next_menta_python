@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="bg-gray-900 text-white py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Internship Opportunities</h1>
+            <p class="text-xl text-gray-300">
+                Launch your career with hands-on experience at NextMenta. Work on real projects alongside industry
+                experts.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Internship Listings -->
+{% if internships %}
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8">Available Internships</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for job in internships %}
+            <a href="{% url 'careers:job_detail' job.slug %}"
+                class="bg-gray-50 border border-gray-200 p-6 rounded-lg hover:border-gray-900 hover:shadow-lg transition-all group">
+                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-gray-700">{{ job.title }}</h3>
+                <p class="text-gray-600 mb-4">{{ job.location }}</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-500">{{ job.category.name }}</span>
+                    <span class="text-gray-900 font-semibold text-sm">View Details →</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Programs Section -->
+{% if programs %}
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Intern Development Programs</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {% for program in programs %}
+            <div class="bg-white border border-gray-200 p-8 rounded-lg">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">{{ program.title }}</h3>
+                <p class="text-gray-700 mb-4">{{ program.description }}</p>
+                {% if program.duration %}<p class="text-sm text-gray-600">Duration: {{ program.duration }}</p>{% endif
+                %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Default Content -->
+{% if not internships and not programs %}
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
+        <div class="text-6xl mb-6">🎓</div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Internship Opportunities</h2>
+        <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+            We're currently developing our internship program. Check back soon for exciting opportunities to launch your
+            career!
+        </p>
+        <a href="{% url 'careers:jobs' %}"
+            class="inline-flex items-center px-8 py-4 bg-gray-900 text-white font-semibold rounded-md hover:bg-gray-800">
+            View All Open Positions
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<!-- Benefits Section -->
+<section class="py-16 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Why Intern at NextMenta?</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="text-4xl mb-4">💼</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Real Projects</h3>
+                <p class="text-gray-600">Work on meaningful projects that impact our business</p>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl mb-4">👥</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Mentorship</h3>
+                <p class="text-gray-600">Learn from experienced professionals in your field</p>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl mb-4">��</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Career Growth</h3>
+                <p class="text-gray-600">Potential for full-time employment after graduation</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="bg-gray-900 rounded-2xl p-10 lg:p-14 text-white">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">Ready to Start Your Career?</h2>
+            <p class="text-lg text-gray-300 mb-8">Apply now and join our next intern cohort.</p>
+            <a href="{% url 'careers:jobs' %}?type=internship"
+                class="inline-flex items-center justify-center px-10 py-4 bg-white text-gray-900 rounded-md font-semibold hover:bg-gray-50">
+                View Internship Openings
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

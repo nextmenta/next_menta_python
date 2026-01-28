@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}Industries - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
+    <!-- Subtle dot pattern overlay -->
+    <div class="absolute inset-0 opacity-5"
+        style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-5xl mx-auto text-center">
+            <nav class="flex justify-center mb-6" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-2 text-sm">
+                    <li><a href="{% url 'home:index' %}"
+                            class="text-gray-600 hover:text-gray-900 transition-colors">Home</a></li>
+                    <li><span class="mx-2 text-gray-400">/</span></li>
+                    <li class="text-gray-900 font-medium">Industries</li>
+                </ol>
+            </nav>
+
+            <h1
+                class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-tight tracking-tight mb-6">
+                Industries
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-10">
+                We serve diverse industries with specialized expertise, delivering tailored solutions that drive
+                innovation and growth across sectors.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Industries Overview -->
+<section class="py-20 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Industries We Serve
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl">
+                    Expertise across diverse sectors and market segments
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 lg:gap-6">
+                <!-- Financial Services -->
+                <a href="{% url 'industries:detail' 'financial-services' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🏦</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Financial Services</h3>
+                </a>
+
+                <!-- Healthcare -->
+                <a href="{% url 'industries:detail' 'healthcare' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🏥</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Healthcare</h3>
+                </a>
+
+                <!-- Retail -->
+                <a href="{% url 'industries:detail' 'retail' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🛍️</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Retail</h3>
+                </a>
+
+                <!-- Manufacturing -->
+                <a href="{% url 'industries:detail' 'manufacturing' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🏭</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Manufacturing</h3>
+                </a>
+
+                <!-- Energy -->
+                <a href="{% url 'industries:detail' 'energy' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Energy</h3>
+                </a>
+
+                <!-- Education -->
+                <a href="{% url 'industries:detail' 'education' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🎓</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Education</h3>
+                </a>
+
+                <!-- Media & Entertainment -->
+                <a href="{% url 'industries:detail' 'media-entertainment' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🎬</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Media & Entertainment</h3>
+                </a>
+
+                <!-- Transportation -->
+                <a href="{% url 'industries:detail' 'transportation' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🚚</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Transportation</h3>
+                </a>
+
+                <!-- Government -->
+                <a href="{% url 'industries:detail' 'government' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🏛️</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Government</h3>
+                </a>
+
+                <!-- Technology -->
+                <a href="{% url 'industries:detail' 'software-hightech' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">💻</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Technology</h3>
+                </a>
+
+                <!-- Real Estate -->
+                <a href="{% url 'industries:detail' 'real-estate' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🏢</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Real Estate</h3>
+                </a>
+
+                <!-- Agriculture -->
+                <a href="{% url 'industries:detail' 'agriculture' %}"
+                    class="group bg-white border border-gray-200 p-6 hover:border-gray-900 text-center">
+                    <div class="text-4xl mb-4">🌾</div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Agriculture</h3>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Industry Categories Detail -->
+<section class="py-20 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Industry Categories
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl">
+                    Explore our industry expertise organized by sector
+                </p>
+            </div>
+
+            <div class="space-y-12 lg:space-y-16">
+                {% regroup industries by get_category_display as category_list %}
+
+                {% for category in category_list %}
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0 text-2xl text-white">
+                            {% if "Consumer" in category.grouper %}🛍️
+                            {% elif "Financial" in category.grouper %}🏦
+                            {% elif "Healthcare" in category.grouper %}🏥
+                            {% elif "Telecom" in category.grouper %}🎬
+                            {% elif "Manufacturing" in category.grouper %}🏭
+                            {% elif "Energy" in category.grouper %}⚡
+                            {% elif "Travel" in category.grouper %}🚚
+                            {% elif "Public" in category.grouper %}🏛️
+                            {% elif "Technology" in category.grouper %}💻
+                            {% elif "Real Estate" in category.grouper %}🏢
+                            {% elif "Agriculture" in category.grouper %}🌾
+                            {% elif "Nonprofit" in category.grouper %}🤝
+                            {% else %}📁{% endif %}
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">{{ category.grouper }}</h3>
+                            <p class="text-sm text-gray-500 mt-1">{{ category.list|length }} industries</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        {% for industry in category.list %}
+                        <a href="{% url 'industries:detail' industry.slug %}"
+                            class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900 transition-colors">
+                            <span class="text-gray-700 font-medium text-sm">{{ industry.name }}</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900 transition-colors" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Ready to Transform Your Industry?
+            </h2>
+            <p class="text-lg sm:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                Let's discuss how our industry expertise can help you achieve your business goals.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'home:contact' %}"
+                    class="inline-flex items-center justify-center px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    Contact Us
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+                <a href="{% url 'insights:case_studies' %}"
+                    class="inline-flex items-center justify-center px-8 py-4 bg-white text-gray-900 rounded-md font-semibold border-2 border-gray-900 hover:bg-gray-50">
+                    View Case Studies
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

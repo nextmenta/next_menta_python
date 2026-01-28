@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Articles & Thought Leadership - NextMenta Insights{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-5"
+        style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'insights:home' %}" class="text-gray-600 hover:text-gray-900">Insights</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">Articles</span>
+            </nav>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Articles & Perspectives
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl">
+                Deep dives into technology trends, business strategy, and digital innovation.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Category Filter -->
+<div class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-1 overflow-x-auto py-4 no-scrollbar">
+                <a href="{% url 'insights:articles' %}"
+                    class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors {% if not selected_category %}bg-gray-900 text-white{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}">
+                    All Articles
+                </a>
+                {% for category in categories %}
+                <a href="?category={{ category.slug }}"
+                    class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors {% if selected_category == category.slug %}bg-gray-900 text-white{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}">
+                    {{ category.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Article -->
+{% if featured_articles %}
+<section class="py-12 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">Featured</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {% for article in featured_articles %}
+                <div
+                    class="group h-full flex flex-col bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-gray-900 transition-colors">
+                    <a href="{% if article.slug %}{% url 'insights:article_detail_slug' article.slug %}{% else %}{% url 'insights:article_detail' article.id %}{% endif %}"
+                        class="aspect-video bg-gray-200 relative overflow-hidden">
+                        {% if article.featured_image %}
+                        <img src="{{ article.featured_image.url }}" alt="{{ article.title }}"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        {% else %}
+                        <div class="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z">
+                                </path>
+                            </svg>
+                        </div>
+                        {% endif %}
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="px-3 py-1 bg-white/90 backdrop-blur text-xs font-bold uppercase tracking-wider text-gray-900 rounded-sm">Featured</span>
+                        </div>
+                    </a>
+                    <div class="flex-1 p-6 flex flex-col">
+                        <div class="flex items-center gap-2 mb-3">
+                            {% if article.category %}
+                            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">{{
+                                article.category.name }}</span>
+                            <span class="text-gray-300">•</span>
+                            {% endif %}
+                            <span class="text-xs text-gray-500">{{ article.read_time }} min read</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+                            <a
+                                href="{% if article.slug %}{% url 'insights:article_detail_slug' article.slug %}{% else %}{% url 'insights:article_detail' article.id %}{% endif %}">
+                                {{ article.title }}
+                            </a>
+                        </h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-3 flex-1">{{ article.excerpt }}</p>
+
+                        <div
+                            class="flex items-center justify-between text-xs text-gray-500 pt-4 border-t border-gray-100 mt-auto">
+                            {% if article.author %}
+                            <div class="flex items-center gap-2">
+                                {% if article.author.photo %}
+                                <img src="{{ article.author.photo.url }}" alt="{{ article.author.name }}"
+                                    class="w-6 h-6 rounded-full object-cover">
+                                {% else %}
+                                <div
+                                    class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-[10px] font-bold text-gray-500">
+                                    {{ article.author.name|slice:":1" }}
+                                </div>
+                                {% endif %}
+                                <span>{{ article.author.name }}</span>
+                            </div>
+                            {% endif %}
+                            <span>{{ article.published_date|date:"M d, Y" }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- All Articles -->
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">
+                {% if selected_category %}
+                {{ selected_category|title }} Articles
+                {% else %}
+                Latest Articles
+                {% endif %}
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+                {% for article in articles %}
+                <article class="group flex flex-col h-full">
+                    <a href="{% if article.slug %}{% url 'insights:article_detail_slug' article.slug %}{% else %}{% url 'insights:article_detail' article.id %}{% endif %}"
+                        class="aspect-[16/9] bg-gray-200 rounded-lg overflow-hidden mb-5">
+                        {% if article.featured_image %}
+                        <img src="{{ article.featured_image.url }}" alt="{{ article.title }}"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        {% else %}
+                        <div class="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z">
+                                </path>
+                            </svg>
+                        </div>
+                        {% endif %}
+                    </a>
+
+                    <div class="flex items-center gap-2 mb-3 text-xs font-semibold tracking-wider">
+                        {% if article.category %}
+                        <span class="text-blue-600 uppercase">{{ article.category.name }}</span>
+                        <span class="text-gray-300">•</span>
+                        {% endif %}
+                        <span class="text-gray-500">{{ article.read_time }} min read</span>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                        <a
+                            href="{% if article.slug %}{% url 'insights:article_detail_slug' article.slug %}{% else %}{% url 'insights:article_detail' article.id %}{% endif %}">
+                            {{ article.title }}
+                        </a>
+                    </h3>
+
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">{{ article.excerpt }}</p>
+
+                    <div class="mt-auto flex items-center justify-between text-xs text-gray-500">
+                        {% if article.author %}
+                        <span>By {{ article.author.name }}</span>
+                        {% endif %}
+                        <span>{{ article.published_date|date:"F d, Y" }}</span>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="col-span-full text-center py-20 border border-dashed border-gray-300 rounded-lg">
+                    <p class="text-gray-500 text-lg">No articles found in this category.</p>
+                    <a href="{% url 'insights:articles' %}"
+                        class="inline-block mt-4 text-blue-600 font-semibold hover:underline">View all articles</a>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination (Placeholder) -->
+            {% if articles.has_other_pages %}
+            <div class="mt-16 flex justify-center">
+                <nav class="flex items-center gap-2">
+                    <span class="px-4 py-2 border border-blue-600 bg-blue-600 text-white rounded-md">1</span>
+                    <a href="#" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50">2</a>
+                    <a href="#" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50">3</a>
+                    <span class="px-2 text-gray-500">...</span>
+                    <a href="#"
+                        class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50">Next</a>
+                </nav>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

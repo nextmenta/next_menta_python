@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}SEC Filings - NextMenta Investor Relations{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-5"
+        style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:home' %}" class="text-gray-600 hover:text-gray-900">Investors</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:financials' %}" class="text-gray-600 hover:text-gray-900">Financials</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">SEC Filings</span>
+            </nav>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                SEC Filings
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl">
+                Access our regulatory filings submitted to the U.S. Securities and Exchange Commission.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Filings Table -->
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="overflow-x-auto bg-white border border-gray-200 rounded-lg">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-gray-900 text-white">
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Type</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Description</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Filing Date</th>
+                            <th class="px-6 py-4 text-right text-sm font-semibold">Documents</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {% for filing in filings %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-900 text-sm font-bold rounded">{{
+                                    filing.filing_type }}</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="font-medium text-gray-900">{{ filing.title }}</div>
+                                {% if filing.description %}
+                                <div class="text-sm text-gray-500 mt-1">{{ filing.description|truncatewords:15 }}</div>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 text-gray-600">{{ filing.filing_date|date:"M d, Y" }}</td>
+                            <td class="px-6 py-4 text-right">
+                                <div class="flex items-center justify-end gap-3">
+                                    {% if filing.external_url %}
+                                    <a href="{{ filing.external_url }}" target="_blank"
+                                        class="text-gray-600 hover:text-gray-900 text-sm font-medium underline">
+                                        SEC EDGAR
+                                    </a>
+                                    {% endif %}
+                                    {% if filing.filing_file %}
+                                    <a href="{{ filing.filing_file.url }}"
+                                        class="inline-flex items-center px-3 py-1 bg-gray-900 text-white text-xs font-semibold rounded hover:bg-gray-800">
+                                        PDF
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="px-6 py-16 text-center text-gray-500">
+                                No SEC filings available at this time.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Filing Types Legend -->
+            <div class="mt-8 p-6 bg-white border border-gray-200 rounded-lg">
+                <h3 class="font-bold text-gray-900 mb-4">Filing Types</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                    <div><span class="font-semibold">10-K:</span> <span class="text-gray-600">Annual Report</span></div>
+                    <div><span class="font-semibold">10-Q:</span> <span class="text-gray-600">Quarterly Report</span>
+                    </div>
+                    <div><span class="font-semibold">8-K:</span> <span class="text-gray-600">Current Report (Material
+                            Events)</span></div>
+                    <div><span class="font-semibold">DEF 14A:</span> <span class="text-gray-600">Proxy Statement</span>
+                    </div>
+                    <div><span class="font-semibold">S-1:</span> <span class="text-gray-600">Registration
+                            Statement</span></div>
+                    <div><span class="font-semibold">Form 4:</span> <span class="text-gray-600">Insider Trading
+                            Report</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NextMenta{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Header/Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Top Bar with Logo and Search -->
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-8">
+                    <a href="/" class="font-bold text-2xl text-slate-800 hover:text-blue-600 transition">
+                        NextMenta
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-1">
+                    <input type="search" placeholder="Search..." class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            
+            <!-- Main Navigation Menu -->
+            <nav class="flex items-center space-x-8 border-t border-gray-200 py-0">
+                <a href="#" class="py-4 px-2 text-gray-700 hover:text-blue-600 font-medium transition relative group">
+                    Services
+                    <div class="absolute left-0 mt-0 w-48 bg-white shadow-lg rounded-b-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all pt-2">
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Consulting</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Development</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Testing</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Cloud Solutions</a>
+                    </div>
+                </a>
+                
+                <a href="#" class="py-4 px-2 text-gray-700 hover:text-blue-600 font-medium transition relative group">
+                    Industries
+                    <div class="absolute left-0 mt-0 w-56 bg-white shadow-lg rounded-b-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all pt-2">
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Healthcare</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Financial Services</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Retail & Commerce</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Technology</a>
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Manufacturing</a>
+                    </div>
+                </a>
+                
+                <a href="#" class="py-4 px-2 text-gray-700 hover:text-blue-600 font-medium transition">
+                    Insights
+                </a>
+                
+                <a href="#" class="py-4 px-2 text-gray-700 hover:text-blue-600 font-medium transition">
+                    About
+                </a>
+                
+                <a href="#" class="py-4 px-2 text-gray-700 hover:text-blue-600 font-medium transition">
+                    Careers
+                </a>
+                
+                <a href="#" class="ml-auto py-4 px-2 text-gray-700 hover:text-blue-600 font-medium transition">
+                    Contact
+                </a>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer class="bg-slate-800 text-white mt-12">
+        <div class="max-w-6xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- About Section -->
+                <div>
+                    <h3 class="font-bold text-lg mb-4">NextMenta</h3>
+                    <p class="text-gray-300 text-sm">Building the future of mental wellness through technology.</p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">About</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Services</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Documentation</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Support</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Cookie Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 pt-8 text-center text-sm text-gray-300">
+                <p>&copy; 2025 NextMenta. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

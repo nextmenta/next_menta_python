@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Awards & Recognition - {{ company.name|default:"NextMenta" }}{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0); background-size: 40px 40px;"></div>
+    
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-8" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-2 text-sm">
+                        <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li><a href="{% url 'about:home' %}" class="text-gray-600 hover:text-gray-900">About</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li class="text-gray-900 font-medium">Awards</li>
+                    </ol>
+                </nav>
+                
+                <!-- Hero Content -->
+                <div class="space-y-6">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                        Awards & Recognition
+                    </h1>
+                    
+                    <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-3xl font-light">
+                        Recognition of our commitment to excellence, innovation, and client success.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Awards Grid -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            {% if awards %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for award in awards %}
+                <div class="bg-gray-50 border border-gray-200 p-8">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                    </div>
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ award.year }}</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-2 mb-3">{{ award.title }}</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">{{ award.description }}</p>
+                    <p class="text-xs text-gray-500">Awarded by: {{ award.organization }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="bg-gray-50 border border-gray-200 rounded-lg p-12 text-center">
+                <div class="w-20 h-20 bg-gray-900 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Awards Coming Soon</h2>
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                    We're updating our awards and recognition page. Check back soon!
+                </p>
+                <a href="{% url 'about:home' %}" class="inline-flex items-center px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    Back to About
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-16 lg:py-20 bg-gray-900 text-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 text-center">
+                <div>
+                    <div class="text-4xl lg:text-5xl font-bold mb-2">{{ awards.count|default:"50" }}+</div>
+                    <div class="text-sm text-gray-400">Industry Awards</div>
+                </div>
+                <div>
+                    <div class="text-4xl lg:text-5xl font-bold mb-2">{{ company.years_experience|default:"15" }}+</div>
+                    <div class="text-sm text-gray-400">Years of Excellence</div>
+                </div>
+                <div>
+                    <div class="text-4xl lg:text-5xl font-bold mb-2">{{ company.clients_count|default:"500" }}+</div>
+                    <div class="text-sm text-gray-400">Satisfied Clients</div>
+                </div>
+                <div>
+                    <div class="text-4xl lg:text-5xl font-bold mb-2">{{ company.countries_count|default:"50" }}+</div>
+                    <div class="text-sm text-gray-400">Countries</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Partner With Us</h2>
+            <p class="text-lg sm:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                Experience the award-winning quality that sets us apart.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'about:partners' %}" class="px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    Our Partners
+                </a>
+                <a href="{% url 'about:who_we_are' %}" class="px-8 py-4 bg-white text-gray-900 rounded-md font-semibold border-2 border-gray-900 hover:bg-gray-50">
+                    Who We Are
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

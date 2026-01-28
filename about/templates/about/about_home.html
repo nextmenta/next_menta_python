@@ -1,0 +1,527 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section - EPAM Style -->
+<section class="relative bg-white pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+    <!-- Subtle Background Pattern -->
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0); background-size: 40px 40px;"></div>
+    
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-8" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-2 text-sm">
+                        <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li class="text-gray-900 font-medium">About</li>
+                    </ol>
+                </nav>
+                
+                <!-- Hero Content -->
+                <div class="space-y-6">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                        About NextMenta
+                    </h1>
+                    
+                    <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-3xl font-light">
+                        Empowering enterprises worldwide with cutting-edge technology solutions and transformative digital experiences.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 mt-10">
+                        <a href="{% url 'about:who_we_are' %}" class="px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                            Who We Are
+                        </a>
+                        <a href="{% url 'about:our_story' %}" class="px-6 py-3 bg-white text-gray-900 rounded-md font-semibold border-2 border-gray-900 hover:bg-gray-50">
+                            Our Story
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Stats -->
+<section class="py-16 lg:py-20 bg-white border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">500+</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Clients Worldwide</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">50+</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Countries Served</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">1000+</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Team Members</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">15+</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="py-16 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Mission -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">Our Mission</h2>
+                    <p class="text-gray-600 text-[15px] leading-relaxed mb-6">
+                        To empower enterprises worldwide with innovative technology solutions that drive digital transformation, enhance operational efficiency, and create sustainable competitive advantages.
+                    </p>
+                    <a href="{% url 'about:who_we_are' %}" class="inline-flex items-center text-gray-900 font-semibold text-sm hover:text-gray-700">
+                        Learn More
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Vision -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">Our Vision</h2>
+                    <p class="text-gray-600 text-[15px] leading-relaxed mb-6">
+                        To be the world's most trusted partner for digital innovation, recognized for excellence in technology solutions, exceptional client relationships, and positive global impact.
+                    </p>
+                    <a href="{% url 'about:our_story' %}" class="inline-flex items-center text-gray-900 font-semibold text-sm hover:text-gray-700">
+                        Learn More
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Core Values -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Our Core Values
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    The principles that guide everything we do
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <div class="text-center p-6 bg-gray-50 border border-gray-200">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Excellence</h3>
+                    <p class="text-sm text-gray-600">Delivering exceptional quality in everything we do</p>
+                </div>
+
+                <div class="text-center p-6 bg-gray-50 border border-gray-200">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Innovation</h3>
+                    <p class="text-sm text-gray-600">Embracing new technologies and creative solutions</p>
+                </div>
+
+                <div class="text-center p-6 bg-gray-50 border border-gray-200">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Integrity</h3>
+                    <p class="text-sm text-gray-600">Acting with honesty and transparency always</p>
+                </div>
+
+                <div class="text-center p-6 bg-gray-50 border border-gray-200">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Impact</h3>
+                    <p class="text-sm text-gray-600">Creating meaningful change for our clients</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Navigation -->
+<section class="py-16 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Explore Our Company
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Learn more about our history, leadership, culture, and global presence
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Company Overview -->
+                <div class="bg-white border border-gray-200 p-6 lg:p-8">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Company Overview</h3>
+                    <p class="text-gray-600 mb-6 text-sm leading-relaxed">Discover who we are, our story, and our journey.</p>
+                    <div class="space-y-2">
+                        <a href="{% url 'about:who_we_are' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Who We Are →</a>
+                        <a href="{% url 'about:our_story' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Our Story →</a>
+                        <a href="{% url 'about:history' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">History →</a>
+                    </div>
+                </div>
+
+                <!-- Leadership & Governance -->
+                <div class="bg-white border border-gray-200 p-6 lg:p-8">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Leadership & Governance</h3>
+                    <p class="text-gray-600 mb-6 text-sm leading-relaxed">Meet our leadership team and learn about our governance.</p>
+                    <div class="space-y-2">
+                        <a href="{% url 'about:leadership' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Leadership →</a>
+                        <a href="{% url 'about:board_of_directors' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Board of Directors →</a>
+                        <a href="{% url 'about:governance' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Governance →</a>
+                    </div>
+                </div>
+
+                <!-- Culture & People -->
+                <div class="bg-white border border-gray-200 p-6 lg:p-8">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Culture & People</h3>
+                    <p class="text-gray-600 mb-6 text-sm leading-relaxed">Explore our culture, values, and commitment to diversity.</p>
+                    <div class="space-y-2">
+                        <a href="{% url 'about:culture' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Culture →</a>
+                        <a href="{% url 'about:life_at_company' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Life at Company →</a>
+                        <a href="{% url 'about:diversity_inclusion' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Diversity & Inclusion →</a>
+                    </div>
+                </div>
+
+                <!-- Corporate Responsibility -->
+                <div class="bg-white border border-gray-200 p-6 lg:p-8">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Corporate Responsibility</h3>
+                    <p class="text-gray-600 mb-6 text-sm leading-relaxed">Our commitment to sustainability and community impact.</p>
+                    <div class="space-y-2">
+                        <a href="{% url 'about:corporate_responsibility' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Corporate Responsibility →</a>
+                        <a href="{% url 'about:sustainability' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Sustainability →</a>
+                        <a href="{% url 'about:community_impact' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Community Impact →</a>
+                    </div>
+                </div>
+
+                <!-- Global Presence -->
+                <div class="bg-white border border-gray-200 p-6 lg:p-8">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Global Presence</h3>
+                    <p class="text-gray-600 mb-6 text-sm leading-relaxed">Our worldwide locations and delivery centers.</p>
+                    <div class="space-y-2">
+                        <a href="{% url 'about:locations' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Locations →</a>
+                        <a href="{% url 'about:global_delivery_centers' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Global Delivery Centers →</a>
+                    </div>
+                </div>
+
+                <!-- Partnerships -->
+                <div class="bg-white border border-gray-200 p-6 lg:p-8">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Partnerships</h3>
+                    <p class="text-gray-600 mb-6 text-sm leading-relaxed">Strategic alliances and technology partnerships.</p>
+                    <div class="space-y-2">
+                        <a href="{% url 'about:partners' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Partners →</a>
+                        <a href="{% url 'about:technology_alliances' %}" class="block text-gray-900 hover:text-gray-700 font-medium text-sm py-2">Technology Alliances →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline Preview -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-12">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                        Our Journey
+                    </h2>
+                    <p class="text-lg text-gray-600">
+                        Key milestones in our company's history
+                    </p>
+                </div>
+                <a href="{% url 'about:history' %}" class="hidden lg:inline-flex items-center text-gray-900 font-semibold hover:text-gray-700">
+                    View Full History
+                    <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gray-200 hidden md:block"></div>
+
+                <div class="space-y-8 md:space-y-12">
+                    <!-- Milestone 1 -->
+                    <div class="relative flex items-start md:items-center gap-6">
+                        <div class="relative z-10 flex-shrink-0 w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">2009</span>
+                        </div>
+                        <div class="flex-1 bg-gray-50 border border-gray-200 p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Company Founded</h3>
+                            <p class="text-gray-600 text-sm">NextMenta was established with a vision to transform businesses through technology.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 2 -->
+                    <div class="relative flex items-start md:items-center gap-6">
+                        <div class="relative z-10 flex-shrink-0 w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">2015</span>
+                        </div>
+                        <div class="flex-1 bg-gray-50 border border-gray-200 p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Global Expansion</h3>
+                            <p class="text-gray-600 text-sm">Expanded operations to 20+ countries, establishing a strong global presence.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 3 -->
+                    <div class="relative flex items-start md:items-center gap-6">
+                        <div class="relative z-10 flex-shrink-0 w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">2020</span>
+                        </div>
+                        <div class="flex-1 bg-gray-50 border border-gray-200 p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">500+ Clients Milestone</h3>
+                            <p class="text-gray-600 text-sm">Reached a significant milestone serving over 500 clients worldwide.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 4 -->
+                    <div class="relative flex items-start md:items-center gap-6">
+                        <div class="relative z-10 flex-shrink-0 w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">2024</span>
+                        </div>
+                        <div class="flex-1 bg-gray-50 border border-gray-200 p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Innovation Leader</h3>
+                            <p class="text-gray-600 text-sm">Recognized as a leader in digital transformation and AI solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="{% url 'about:milestones' %}" class="inline-flex items-center px-6 py-3.5 bg-white text-gray-900 text-base font-semibold rounded-md border-2 border-gray-900 hover:bg-gray-50">
+                    View All Milestones
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Awards & Recognition -->
+<section class="py-16 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Awards & Recognition
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Recognized for excellence in technology and innovation
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <div class="bg-white border border-gray-200 p-6 lg:p-8 text-center">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Best Tech Company</h3>
+                    <p class="text-sm text-gray-600 mb-2">2023</p>
+                    <p class="text-xs text-gray-500">Technology Awards</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-6 lg:p-8 text-center">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Innovation Excellence</h3>
+                    <p class="text-sm text-gray-600 mb-2">2022</p>
+                    <p class="text-xs text-gray-500">Digital Innovation</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-6 lg:p-8 text-center">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Top Employer</h3>
+                    <p class="text-sm text-gray-600 mb-2">2023</p>
+                    <p class="text-xs text-gray-500">Workplace Excellence</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-6 lg:p-8 text-center">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Client Satisfaction</h3>
+                    <p class="text-sm text-gray-600 mb-2">2024</p>
+                    <p class="text-xs text-gray-500">Service Excellence</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="{% url 'about:awards' %}" class="inline-flex items-center px-6 py-3.5 bg-white text-gray-900 text-base font-semibold rounded-md border-2 border-gray-900 hover:bg-gray-50">
+                    View All Awards
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Additional Sections -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Ethics & Compliance -->
+                <a href="{% url 'about:ethics_and_compliance' %}" class="group bg-gray-50 border border-gray-200 p-6 lg:p-8 hover:border-gray-900">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Ethics & Compliance</h3>
+                    <p class="text-gray-600 text-sm mb-4">Our commitment to ethical business practices and regulatory compliance.</p>
+                    <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                        Learn More
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Careers Overview -->
+                <a href="{% url 'about:careers_overview' %}" class="group bg-gray-50 border border-gray-200 p-6 lg:p-8 hover:border-gray-900">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Careers Overview</h3>
+                    <p class="text-gray-600 text-sm mb-4">Join our team and build your career with NextMenta.</p>
+                    <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                        View Careers
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Press Resources -->
+                <a href="{% url 'about:press_resources' %}" class="group bg-gray-50 border border-gray-200 p-6 lg:p-8 hover:border-gray-900">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Press Resources</h3>
+                    <p class="text-gray-600 text-sm mb-4">Media kit, press releases, and company information for journalists.</p>
+                    <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                        View Resources
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 lg:py-24 bg-white border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Ready to Work With Us?</h2>
+            <p class="text-lg sm:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                Let's discuss how NextMenta can help transform your business with innovative technology solutions.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'home:contact' %}" class="px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    Contact Us
+                </a>
+                <a href="{% url 'careers:home' %}" class="px-8 py-4 bg-white text-gray-900 rounded-md font-semibold border-2 border-gray-900 hover:bg-gray-50">
+                    View Careers
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

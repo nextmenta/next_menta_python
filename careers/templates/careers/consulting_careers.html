@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="bg-gray-900 text-white py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Consulting Careers</h1>
+            <p class="text-xl text-gray-300">
+                Drive digital transformation and help organizations achieve their strategic goals.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% if category %}
+<!-- Career Paths Section -->
+{% if career_paths %}
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8">Consulting Career Paths</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for path in career_paths %}
+            <div class="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ path.title }}</h3>
+                <p class="text-gray-600 mb-4">{{ path.description|truncatewords:30 }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Open Positions -->
+{% if jobs %}
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-900">Open Consulting Positions</h2>
+            <a href="{% url 'careers:jobs' %}?category={{ category.slug }}"
+                class="text-gray-900 font-semibold hover:underline">
+                View All →
+            </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for job in jobs %}
+            <a href="{% url 'careers:job_detail' job.slug %}"
+                class="bg-white border border-gray-200 p-6 hover:border-emerald-600 transition-all group block">
+                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-gray-700">{{ job.title }}</h3>
+                <p class="text-gray-600 mb-4">{{ job.location }}</p>
+                <span class="inline-flex items-center text-gray-900 font-semibold text-sm">
+                    View Details
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% else %}
+<!-- No Data State -->
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center py-12">
+            <div class="text-6xl mb-6">💼</div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Consulting Opportunities</h2>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                We're building our consulting team! Check back soon for exciting opportunities in digital
+                transformation,
+                strategy consulting, technology advisory, and more.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'careers:jobs' %}"
+                    class="inline-flex items-center px-6 py-3 bg-gray-900 text-white font-semibold rounded-md hover:bg-gray-800">
+                    View All Open Positions
+                </a>
+                <a href="{% url 'careers:home' %}"
+                    class="inline-flex items-center px-6 py-3 bg-white text-gray-900 font-semibold rounded-md border-2 border-gray-900 hover:bg-gray-50">
+                    Back to Careers Home
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Skills Section -->
+<section class="py-16 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Consulting Skills We Value</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white border border-gray-200 p-4 rounded-lg text-center">
+                <div class="text-3xl mb-2">📊</div>
+                <div class="font-semibold text-gray-900">Strategy Consulting</div>
+            </div>
+            <div class="bg-white border border-gray-200 p-4 rounded-lg text-center">
+                <div class="text-3xl mb-2">🔄</div>
+                <div class="font-semibold text-gray-900">Digital Transformation</div>
+            </div>
+            <div class="bg-white border border-gray-200 p-4 rounded-lg text-center">
+                <div class="text-3xl mb-2">💡</div>
+                <div class="font-semibold text-gray-900">Technology Advisory</div>
+            </div>
+            <div class="bg-white border border-gray-200 p-4 rounded-lg text-center">
+                <div class="text-3xl mb-2">📈</div>
+                <div class="font-semibold text-gray-900">Business Analysis</div>
+            </div>
+            <div class="bg-white border border-gray-200 p-4 rounded-lg text-center">
+                <div class="text-3xl mb-2">🎯</div>
+                <div class="font-semibold text-gray-900">Project Management</div>
+            </div>
+            <div class="bg-white border border-gray-200 p-4 rounded-lg text-center">
+                <div class="text-3xl mb-2">🔍</div>
+                <div class="font-semibold text-gray-900">Process Optimization</div>
+            </div>
+            <div class="bg-white border border-gray-200 p-4 rounded-lg text-center">
+                <div class="text-3xl mb-2">🤝</div>
+                <div class="font-semibold text-gray-900">Client Relations</div>
+            </div>
+            <div class="bg-white border border-gray-200 p-4 rounded-lg text-center">
+                <div class="text-3xl mb-2">📋</div>
+                <div class="font-semibold text-gray-900">Change Management</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="bg-gray-900 rounded-2xl p-10 lg:p-14 text-white">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">Ready to Transform Businesses?</h2>
+            <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
+                Join our consulting team and help organizations navigate their digital transformation journey.
+            </p>
+            <a href="{% url 'careers:jobs' %}"
+                class="inline-flex items-center justify-center px-10 py-4 bg-white text-gray-900 rounded-md font-semibold hover:bg-gray-50">
+                Explore Consulting Roles
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

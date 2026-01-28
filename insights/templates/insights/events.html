@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Events & Webinars - NextMenta{% endblock %}
+
+{% block content %}
+
+<section class="bg-blue-900 text-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-4xl lg:text-6xl font-bold mb-6">Events & Webinars</h1>
+        <p class="text-xl text-blue-100 max-w-2xl mx-auto">
+            Join the conversation. Connect with our experts and industry peers at upcoming events.
+        </p>
+    </div>
+</section>
+
+<!-- Upcoming Events -->
+<section class="py-16 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8 border-l-4 border-blue-600 pl-4">Upcoming Events</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {% for event in upcoming_events %}
+                <div
+                    class="border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow bg-white flex flex-col h-full">
+                    <div class="bg-gray-100 aspect-video relative">
+                        {% if event.featured_image %}
+                        <img src="{{ event.featured_image.url }}" class="w-full h-full object-cover">
+                        {% else %}
+                        <div
+                            class="w-full h-full flex flex-col items-center justify-center bg-gray-900 text-white p-6 text-center">
+                            <div class="text-2xl font-bold mb-2">{{ event.start_date|date:"d" }}</div>
+                            <div class="text-lg uppercase">{{ event.start_date|date:"M" }}</div>
+                        </div>
+                        {% endif %}
+                        <div
+                            class="absolute top-4 right-4 bg-white text-gray-900 px-3 py-1 text-xs font-bold uppercase rounded shadow-sm">
+                            {% if event.is_webinar %}Webinar{% else %}Live Event{% endif %}
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="text-blue-600 font-bold text-sm mb-2">{{ event.start_date|date:"l, F d, Y" }} @ {{
+                            event.start_time }}</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">{{ event.title }}</h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-1">{{ event.description }}</p>
+
+                        <a href="#"
+                            class="block text-center w-full py-3 bg-blue-600 text-white font-bold rounded hover:bg-blue-700 transition">
+                            Register Now
+                        </a>
+                    </div>
+                </div>
+                {% empty %}
+                <div
+                    class="col-span-full py-12 text-center text-gray-500 bg-gray-50 rounded-lg border border-dashed border-gray-300">
+                    No upcoming events scheduled.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Past Events -->
+<section class="py-16 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">Past Events (On-Demand)</h2>
+            <div class="space-y-6">
+                {% for event in past_events %}
+                <div
+                    class="bg-white p-6 rounded-lg border border-gray-200 flex flex-col md:flex-row gap-6 items-center">
+                    <div
+                        class="w-full md:w-48 text-center md:text-left border-b md:border-b-0 md:border-r border-gray-100 pb-4 md:pb-0 md:pr-4">
+                        <div class="text-2xl font-bold text-gray-300">{{ event.start_date|date:"Y" }}</div>
+                        <div class="text-sm font-bold text-gray-500">{{ event.start_date|date:"F d" }}</div>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">{{ event.title }}</h3>
+                        <p class="text-sm text-gray-600">{{ event.location|default:"Online" }}</p>
+                    </div>
+                    <div>
+                        <a href="#" class="text-blue-600 font-semibold text-sm hover:underline">View Recording</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

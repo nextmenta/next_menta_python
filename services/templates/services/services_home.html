@@ -1,0 +1,514 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    html { scroll-behavior: smooth; }
+    
+    /* Search Box */
+    .search-box {
+        transition: all 0.3s ease;
+    }
+    .search-box:focus-within {
+        box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.2);
+        border-color: #7e22ce;
+    }
+    
+    /* Filter Tabs */
+    .filter-tab {
+        transition: all 0.3s ease;
+    }
+    .filter-tab.active {
+        background: linear-gradient(135deg, #7e22ce 0%, #2a5298 100%);
+        color: white;
+        border-color: transparent;
+    }
+    
+    /* Category Accordion */
+    .category-accordion summary::-webkit-details-marker { display: none; }
+    .category-accordion[open] .accordion-icon { transform: rotate(180deg); }
+    .accordion-icon { transition: transform 0.3s ease; }
+    
+    /* Service Grid Item */
+    .service-grid-item {
+        transition: all 0.3s ease;
+    }
+    .service-grid-item:hover {
+        transform: translateY(-4px);
+    }
+    
+    /* Stats Counter */
+    .stat-value {
+        background: linear-gradient(135deg, #7e22ce 0%, #2a5298 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    /* Scroll to Top */
+    .scroll-top {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 50;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+    }
+    .scroll-top.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-gradient text-white pt-28 pb-16 lg:pt-36 lg:pb-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Breadcrumb -->
+        <nav class="mb-6" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-2 text-sm">
+                <li><a href="{% url 'home:index' %}" class="text-white/70 hover:text-white">Home</a></li>
+                <li><span class="mx-2 text-white/50">/</span></li>
+                <li class="text-white font-medium">Services</li>
+            </ol>
+        </nav>
+        
+        <div class="max-w-4xl">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.08] tracking-tight mb-6">
+                {{ settings.hero_title|default:"Our Services" }}
+            </h1>
+            <p class="text-xl text-white/80 leading-relaxed max-w-3xl font-light mb-8">
+                {{ settings.hero_subtitle|default:"End-to-end solutions designed to transform your business and accelerate growth." }}
+            </p>
+            
+            <!-- Search Box -->
+            <div class="max-w-xl mb-10">
+                <div class="search-box flex items-center bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-3">
+                    <svg class="w-5 h-5 text-white/60 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" id="serviceSearch" placeholder="Search services..." class="flex-1 bg-transparent text-white placeholder-white/60 outline-none">
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-4">
+                <a href="{% url 'home:contact' %}" class="inline-flex items-center justify-center px-6 py-3 bg-white font-semibold rounded-lg hover:bg-gray-100 transition-colors" style="color: #7e22ce;">
+                    Get a Consultation
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+                <a href="#categories" class="inline-flex items-center justify-center px-6 py-3 border-2 border-white/30 text-white font-semibold rounded-lg hover:bg-white/10 transition-colors">
+                    Browse Categories
+                </a>
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-white/20">
+            <div class="text-center">
+                <div class="text-3xl lg:text-4xl font-bold mb-1">{{ categories.count|default:"8" }}</div>
+                <div class="text-sm text-white/60">Service Categories</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl lg:text-4xl font-bold mb-1">35+</div>
+                <div class="text-sm text-white/60">Solutions</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl lg:text-4xl font-bold mb-1">500+</div>
+                <div class="text-sm text-white/60">Projects Delivered</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl lg:text-4xl font-bold mb-1">98%</div>
+                <div class="text-sm text-white/60">Client Satisfaction</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Client Logos -->
+{% if client_logos %}
+<section class="py-6 bg-gray-50 border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
+            <span class="text-sm text-gray-500 font-medium">Trusted by:</span>
+            {% for logo in client_logos|slice:":6" %}
+            <div class="text-gray-400 font-semibold">{{ logo.name }}</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Services -->
+{% if featured_services %}
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10">
+            <div>
+                <span class="text-sm font-semibold uppercase tracking-wider mb-2 block" style="color: #7e22ce;">Featured</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">
+                    Popular Services
+                </h2>
+            </div>
+            <a href="#categories" class="inline-flex items-center font-medium mt-4 md:mt-0" style="color: #7e22ce;">
+                View All Services
+                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for service in featured_services %}
+            <a href="{{ service.get_absolute_url }}" class="service-card service-grid-item group relative bg-white rounded-xl p-6">
+                {% if service.is_featured %}
+                <span class="absolute top-4 right-4 inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded text-white" style="background: #7e22ce;">
+                    Featured
+                </span>
+                {% endif %}
+                <div class="icon-box mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#7e22ce] transition-colors">{{ service.name }}</h3>
+                <p class="text-gray-600 text-sm mb-4">{{ service.short_description|truncatewords:10 }}</p>
+                <span class="inline-flex items-center font-medium text-sm" style="color: #7e22ce;">
+                    Learn More
+                    <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Categories Section -->
+<section id="categories" class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-sm font-semibold uppercase tracking-wider mb-2 block" style="color: #7e22ce;">Categories</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Browse by Category
+            </h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Explore our comprehensive range of services across key business domains
+            </p>
+        </div>
+        
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10">
+            <button class="filter-tab active px-4 py-2 text-sm font-medium rounded-lg border border-gray-300" data-filter="all">
+                All Categories
+            </button>
+            {% for category in categories|slice:":6" %}
+            <button class="filter-tab px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 text-gray-600 hover:text-gray-900" data-filter="{{ category.slug }}">
+                {{ category.name }}
+            </button>
+            {% endfor %}
+        </div>
+        
+        <!-- Categories Grid -->
+        <div class="space-y-6" id="categoriesContainer">
+            {% for category in categories %}
+            <details class="category-accordion bg-white rounded-xl border border-gray-200 overflow-hidden group" data-category="{{ category.slug }}" {% if forloop.first %}open{% endif %}>
+                <summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center">
+                        <div class="icon-box mr-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">{{ category.name }}</h3>
+                            <p class="text-gray-500 text-sm mt-1">{{ category.services.count }} Services</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="{{ category.get_absolute_url }}" class="hidden md:inline-flex items-center text-sm font-medium hover:underline" style="color: #7e22ce;">
+                            View Category
+                        </a>
+                        <svg class="accordion-icon w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </summary>
+                
+                <div class="px-6 pb-6 border-t border-gray-100">
+                    <p class="text-gray-600 mt-4 mb-6">{{ category.description|truncatewords:30 }}</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {% for service in category.services.all %}
+                        <a href="{{ service.get_absolute_url }}" class="service-search-item flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group" data-name="{{ service.name|lower }}">
+                            <svg class="w-5 h-5 mr-3 text-gray-400 group-hover:text-[#7e22ce] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                            <span class="text-gray-700 font-medium text-sm group-hover:text-gray-900">{{ service.name }}</span>
+                            {% if service.is_featured %}
+                            <span class="ml-auto text-xs font-medium px-2 py-0.5 rounded" style="background: rgba(126, 34, 206, 0.1); color: #7e22ce;">Featured</span>
+                            {% endif %}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-sm font-semibold uppercase tracking-wider mb-2 block" style="color: #7e22ce;">Why Us</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+                    Why Choose NextMenta
+                </h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    We combine deep industry expertise with cutting-edge technology to deliver solutions that create lasting impact.
+                </p>
+                
+                <div class="space-y-5">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 mr-4" style="background: linear-gradient(135deg, rgba(126, 34, 206, 0.1), rgba(42, 82, 152, 0.1));">
+                            <svg class="w-5 h-5" style="color: #7e22ce;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-1">Proven Expertise</h3>
+                            <p class="text-gray-600 text-sm">15+ years delivering complex solutions across industries</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 mr-4" style="background: linear-gradient(135deg, rgba(126, 34, 206, 0.1), rgba(42, 82, 152, 0.1));">
+                            <svg class="w-5 h-5" style="color: #7e22ce;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-1">Expert Team</h3>
+                            <p class="text-gray-600 text-sm">500+ certified professionals with deep domain knowledge</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 mr-4" style="background: linear-gradient(135deg, rgba(126, 34, 206, 0.1), rgba(42, 82, 152, 0.1));">
+                            <svg class="w-5 h-5" style="color: #7e22ce;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-1">Rapid Delivery</h3>
+                            <p class="text-gray-600 text-sm">Agile methodology ensuring faster time-to-value</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 mr-4" style="background: linear-gradient(135deg, rgba(126, 34, 206, 0.1), rgba(42, 82, 152, 0.1));">
+                            <svg class="w-5 h-5" style="color: #7e22ce;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-1">Measurable Results</h3>
+                            <p class="text-gray-600 text-sm">Data-driven approach with clear KPIs and outcomes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="{% url 'about:home' %}" class="inline-flex items-center mt-8 font-semibold" style="color: #7e22ce;">
+                    Learn More About Us
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="text-center p-6 bg-white rounded-xl border border-gray-100">
+                        <div class="text-4xl font-bold stat-value mb-2">500+</div>
+                        <div class="text-gray-600 text-sm">Projects Delivered</div>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-xl border border-gray-100">
+                        <div class="text-4xl font-bold stat-value mb-2">98%</div>
+                        <div class="text-gray-600 text-sm">Client Satisfaction</div>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-xl border border-gray-100">
+                        <div class="text-4xl font-bold stat-value mb-2">50+</div>
+                        <div class="text-gray-600 text-sm">Countries Served</div>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-xl border border-gray-100">
+                        <div class="text-4xl font-bold stat-value mb-2">15+</div>
+                        <div class="text-gray-600 text-sm">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Awards & Recognition -->
+{% if awards %}
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-sm font-semibold uppercase tracking-wider mb-2 block" style="color: #7e22ce;">Recognition</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Awards & Certifications
+            </h2>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {% for award in awards %}
+            <div class="bg-white rounded-xl border border-gray-200 p-6 text-center hover:shadow-lg transition-shadow">
+                <div class="w-14 h-14 mx-auto rounded-full flex items-center justify-center mb-4" style="background: linear-gradient(135deg, rgba(126, 34, 206, 0.1), rgba(42, 82, 152, 0.1));">
+                    <svg class="w-7 h-7" style="color: #7e22ce;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                    </svg>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1">{{ award.title }}</h3>
+                <p class="text-gray-500 text-sm">{{ award.organization }} • {{ award.year }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="hero-gradient py-16 lg:py-24 text-white relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+            {{ settings.cta_title|default:"Ready to Get Started?" }}
+        </h2>
+        <p class="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+            {{ settings.cta_subtitle|default:"Let's discuss how our services can help you achieve your business goals." }}
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+            <a href="{% url 'home:contact' %}" class="inline-flex items-center justify-center px-8 py-4 bg-white font-bold rounded-lg hover:bg-gray-100 transition-colors" style="color: #7e22ce;">
+                Schedule a Consultation
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </a>
+            <a href="{% url 'about:home' %}" class="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-bold rounded-lg hover:bg-white/10 transition-colors">
+                Learn About Us
+            </a>
+        </div>
+        
+        <!-- Trust Badges -->
+        <div class="flex flex-wrap items-center justify-center gap-8 pt-10 border-t border-white/20">
+            <div class="flex items-center gap-2 text-white/70">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span class="text-sm font-medium">ISO 27001</span>
+            </div>
+            <div class="flex items-center gap-2 text-white/70">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span class="text-sm font-medium">SOC 2 Type II</span>
+            </div>
+            <div class="flex items-center gap-2 text-white/70">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span class="text-sm font-medium">GDPR Compliant</span>
+            </div>
+            <div class="flex items-center gap-2 text-white/70">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span class="text-sm font-medium">AWS Partner</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Scroll to Top -->
+<button class="scroll-top w-12 h-12 rounded-full text-white shadow-lg flex items-center justify-center" id="scrollTop" style="background: linear-gradient(135deg, #7e22ce 0%, #2a5298 100%);">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+</button>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Search functionality
+    const searchInput = document.getElementById('serviceSearch');
+    const serviceItems = document.querySelectorAll('.service-search-item');
+    
+    searchInput?.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        serviceItems.forEach(item => {
+            const name = item.dataset.name;
+            if (name.includes(searchTerm)) {
+                item.style.display = 'flex';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+        
+        // Open all accordions when searching
+        if (searchTerm.length > 0) {
+            document.querySelectorAll('.category-accordion').forEach(acc => acc.open = true);
+        }
+    });
+    
+    // Filter tabs
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            const filter = this.dataset.filter;
+            
+            // Update active tab
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter categories
+            document.querySelectorAll('.category-accordion').forEach(acc => {
+                if (filter === 'all' || acc.dataset.category === filter) {
+                    acc.style.display = 'block';
+                    if (filter !== 'all') acc.open = true;
+                } else {
+                    acc.style.display = 'none';
+                }
+            });
+        });
+    });
+    
+    // Scroll to top
+    const scrollTopBtn = document.getElementById('scrollTop');
+    
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 500) {
+            scrollTopBtn?.classList.add('visible');
+        } else {
+            scrollTopBtn?.classList.remove('visible');
+        }
+    });
+    
+    scrollTopBtn?.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+{% endblock %}

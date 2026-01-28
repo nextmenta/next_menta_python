@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Investor FAQ - NextMenta Investor Relations{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-5"
+        style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:home' %}" class="text-gray-600 hover:text-gray-900">Investors</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">FAQ</span>
+            </nav>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Investor FAQ
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl">
+                Answers to frequently asked questions about our company and stock.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ List -->
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto">
+            {% regroup faqs by get_category_display as faq_groups %}
+
+            {% for group in faq_groups %}
+            <div class="mb-12">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">{{ group.grouper }}</h2>
+                <div class="space-y-4">
+                    {% for faq in group.list %}
+                    <details class="bg-white border border-gray-200 rounded-lg group">
+                        <summary
+                            class="px-6 py-5 cursor-pointer font-medium text-gray-900 hover:bg-gray-50 flex items-center justify-between">
+                            <span>{{ faq.question }}</span>
+                            <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </summary>
+                        <div class="px-6 pb-5 text-gray-600 leading-relaxed border-t border-gray-100 pt-4">
+                            {{ faq.answer|linebreaks }}
+                        </div>
+                    </details>
+                    {% endfor %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center py-16 bg-white border border-gray-200 rounded-lg">
+                <p class="text-gray-500">FAQ content will be available soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA -->
+<section class="py-16 lg:py-20 bg-gray-900">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center text-white">
+            <h2 class="text-3xl font-bold mb-4">Still have questions?</h2>
+            <p class="text-gray-300 mb-8">Our investor relations team is here to help.</p>
+            <a href="{% url 'investors:shareholder_contacts' %}"
+                class="inline-flex items-center px-8 py-4 bg-white text-gray-900 font-semibold rounded hover:bg-gray-100">
+                Contact Investor Relations
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

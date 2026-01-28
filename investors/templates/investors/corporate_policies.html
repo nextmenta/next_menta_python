@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Corporate Policies - NextMenta Investor Relations{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-5"
+        style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:home' %}" class="text-gray-600 hover:text-gray-900">Investors</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:governance' %}" class="text-gray-600 hover:text-gray-900">Governance</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">Corporate Policies</span>
+            </nav>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Corporate Policies
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl">
+                Access our governance guidelines, corporate bylaws, and policy documents.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Policies List -->
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="space-y-4">
+                {% for policy in policies %}
+                <div
+                    class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-gray-900 transition-colors">
+                    <div class="p-6 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gray-100 rounded-md flex items-center justify-center">
+                                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">{{ policy.title }}</h3>
+                                <div class="flex items-center gap-3 mt-1">
+                                    <span class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded">{{
+                                        policy.get_policy_type_display }}</span>
+                                    {% if policy.last_updated %}
+                                    <span class="text-sm text-gray-500">Updated: {{ policy.last_updated|date:"M Y"
+                                        }}</span>
+                                    {% endif %}
+                                </div>
+                                {% if policy.description %}
+                                <p class="text-gray-600 text-sm mt-2">{{ policy.description|truncatewords:20 }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% if policy.document_file %}
+                        <a href="{{ policy.document_file.url }}"
+                            class="px-6 py-3 bg-gray-900 text-white font-semibold rounded hover:bg-gray-800">
+                            Download
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-16 bg-white border border-gray-200 rounded-lg">
+                    <p class="text-gray-500">Policy documents will be available soon.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

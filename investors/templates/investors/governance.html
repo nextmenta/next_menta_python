@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Corporate Governance - NextMenta Investor Relations{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-5"
+        style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:home' %}" class="text-gray-600 hover:text-gray-900">Investors</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">Corporate Governance</span>
+            </nav>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Corporate Governance
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl">
+                Our commitment to strong governance ensures accountability, transparency, and ethical leadership.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links -->
+<section class="py-12 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="{% url 'investors:board_of_directors' %}"
+                    class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors">
+                    <div class="font-bold text-lg text-gray-900 mb-2">Board of Directors</div>
+                    <p class="text-sm text-gray-600">Meet our leadership team</p>
+                </a>
+                <a href="{% url 'investors:board_committees' %}"
+                    class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors">
+                    <div class="font-bold text-lg text-gray-900 mb-2">Board Committees</div>
+                    <p class="text-sm text-gray-600">Committee structures and charters</p>
+                </a>
+                <a href="{% url 'investors:corporate_policies' %}"
+                    class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors">
+                    <div class="font-bold text-lg text-gray-900 mb-2">Corporate Policies</div>
+                    <p class="text-sm text-gray-600">Governance documents</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Board Preview -->
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Board of Directors</h2>
+                <a href="{% url 'investors:board_of_directors' %}"
+                    class="text-gray-900 font-semibold text-sm flex items-center hover:underline">
+                    View All
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for director in directors %}
+                <div class="bg-white border border-gray-200 p-6 rounded-lg hover:border-gray-900 transition-colors">
+                    <div class="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        {% if director.photo %}
+                        <img src="{{ director.photo.url }}" alt="{{ director.name }}"
+                            class="w-20 h-20 rounded-full object-cover">
+                        {% else %}
+                        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        {% endif %}
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-bold text-gray-900">{{ director.name }}</h3>
+                        <p class="text-sm text-gray-600">{{ director.title }}</p>
+                        {% if director.is_independent %}
+                        <span
+                            class="inline-block mt-2 px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">Independent</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-span-4 text-center py-12 text-gray-500">
+                    <p>Board information will be available soon.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Committees -->
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Board Committees</h2>
+                <a href="{% url 'investors:board_committees' %}"
+                    class="text-gray-900 font-semibold text-sm flex items-center hover:underline">
+                    View All
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for committee in committees %}
+                <div class="bg-white border border-gray-200 p-6 rounded-lg">
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">{{ committee.name }}</h3>
+                    <p class="text-gray-600 text-sm mb-4">{{ committee.description|truncatewords:20 }}</p>
+                    {% if committee.chair %}
+                    <div class="text-sm">
+                        <span class="text-gray-500">Chair:</span>
+                        <span class="text-gray-900 font-medium">{{ committee.chair.name }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <div class="col-span-3 text-center py-12 text-gray-500">
+                    <p>Committee information will be available soon.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Policies -->
+{% if policies %}
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Governance Documents</h2>
+                <a href="{% url 'investors:corporate_policies' %}"
+                    class="text-gray-900 font-semibold text-sm flex items-center hover:underline">
+                    View All
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="space-y-4">
+                {% for policy in policies %}
+                <div
+                    class="flex items-center justify-between p-6 bg-white border border-gray-200 rounded-lg hover:border-gray-900 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-100 rounded-md flex items-center justify-center">
+                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-900">{{ policy.title }}</div>
+                            {% if policy.last_updated %}
+                            <div class="text-sm text-gray-500">Updated: {{ policy.last_updated|date:"M Y" }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if policy.document_file %}
+                    <a href="{{ policy.document_file.url }}"
+                        class="px-4 py-2 bg-gray-900 text-white text-sm font-semibold rounded hover:bg-gray-800">
+                        Download
+                    </a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

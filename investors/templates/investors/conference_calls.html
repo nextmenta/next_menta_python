@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Conference Calls - NextMenta Investor Relations{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-5"
+        style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:home' %}" class="text-gray-600 hover:text-gray-900">Investors</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:investor_events' %}" class="text-gray-600 hover:text-gray-900">Events</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">Conference Calls</span>
+            </nav>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Conference Calls
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl">
+                Earnings call schedules and dial-in information.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Calls -->
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="space-y-6">
+                {% for call in calls %}
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                    <div class="p-6 lg:p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-gray-900 text-white text-xs font-bold rounded">Earnings
+                                Call</span>
+                            {% if call.is_upcoming %}
+                            <span
+                                class="px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded">Upcoming</span>
+                            {% endif %}
+                        </div>
+
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">{{ call.title }}</h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">Date & Time</div>
+                                <div class="font-medium text-gray-900">{{ call.event_date|date:"F d, Y" }} at {{
+                                    call.event_date|date:"g:i A" }} ET</div>
+                            </div>
+
+                            {% if call.dial_in_us %}
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">US Dial-in</div>
+                                <div class="font-medium text-gray-900">{{ call.dial_in_us }}</div>
+                            </div>
+                            {% endif %}
+
+                            {% if call.dial_in_intl %}
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">International Dial-in</div>
+                                <div class="font-medium text-gray-900">{{ call.dial_in_intl }}</div>
+                            </div>
+                            {% endif %}
+
+                            {% if call.passcode %}
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">Passcode</div>
+                                <div class="font-medium text-gray-900">{{ call.passcode }}</div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-gray-100 flex gap-4">
+                            {% if call.webcast_url %}
+                            <a href="{{ call.webcast_url }}" target="_blank"
+                                class="px-6 py-3 bg-gray-900 text-white font-semibold rounded hover:bg-gray-800">
+                                Join Webcast
+                            </a>
+                            {% endif %}
+                            {% if call.replay_url %}
+                            <a href="{{ call.replay_url }}" target="_blank"
+                                class="px-6 py-3 border border-gray-300 text-gray-700 font-semibold rounded hover:bg-gray-50">
+                                Listen to Replay
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-16 bg-white border border-gray-200 rounded-lg">
+                    <p class="text-gray-500">No conference calls scheduled at this time.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

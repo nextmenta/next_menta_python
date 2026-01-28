@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - NextMenta{% endblock %}
+
+{% block content %}
+<section class="bg-gray-50 min-h-screen pt-32 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <div class="mb-10 flex flex-col md:flex-row md:items-center md:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Project Dashboard</h1>
+                <p class="mt-2 text-gray-600">Welcome back, <span class="font-semibold text-blue-600">{{ user.username
+                        }}</span>. Control your project from here.</p>
+            </div>
+            <div class="mt-4 md:mt-0">
+                <form method="post" action="{% url 'account_logout' %}">
+                    {% csrf_token %}
+                    <button type="submit"
+                        class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none">
+                        Sign Out
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Stats / Overview (Placeholder) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <div class="text-sm font-medium text-gray-500 mb-1">Total Industries</div>
+                <div class="text-2xl font-bold text-gray-900">12+</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <div class="text-sm font-medium text-gray-500 mb-1">Latest Insight</div>
+                <div class="text-2xl font-bold text-gray-900">Recent</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <div class="text-sm font-medium text-gray-500 mb-1">System Status</div>
+                <div class="text-2xl font-bold text-green-600">Active</div>
+            </div>
+        </div>
+
+        <!-- Management Grid -->
+        <h2 class="text-xl font-bold text-gray-900 mb-6">Management Tools</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Django Admin -->
+            <a href="/admin/" target="_blank"
+                class="group bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-500 transition-all">
+                <div
+                    class="h-12 w-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-4 text-2xl group-hover:scale-110 transition-transform">
+                    ⚙️
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Django Admin</h3>
+                <p class="text-gray-600 text-sm">Access the full database administration panel. Add, edit, or delete any
+                    record.</p>
+            </a>
+
+            <!-- Manage Insights -->
+            <a href="/admin/insights/" target="_blank"
+                class="group bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-purple-500 transition-all">
+                <div
+                    class="h-12 w-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-4 text-2xl group-hover:scale-110 transition-transform">
+                    💡
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Manage Insights</h3>
+                <p class="text-gray-600 text-sm">Create and update blog posts, articles, and whitepapers.</p>
+            </a>
+
+            <!-- Manage Industries -->
+            <a href="/admin/industries/" target="_blank"
+                class="group bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-indigo-500 transition-all">
+                <div
+                    class="h-12 w-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mb-4 text-2xl group-hover:scale-110 transition-transform">
+                    🏭
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Manage Industries</h3>
+                <p class="text-gray-600 text-sm">Update industry details, services, and categorizations.</p>
+            </a>
+
+            <!-- Manage Content -->
+            <a href="/admin/home/" target="_blank"
+                class="group bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-green-500 transition-all">
+                <div
+                    class="h-12 w-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-4 text-2xl group-hover:scale-110 transition-transform">
+                    📝
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Site Content</h3>
+                <p class="text-gray-600 text-sm">Manage testimonials, partners, and team members.</p>
+            </a>
+
+            <!-- Account Settings -->
+            <a href="{% url 'account_change_password' %}"
+                class="group bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-gray-500 transition-all">
+                <div
+                    class="h-12 w-12 bg-gray-100 text-gray-600 rounded-lg flex items-center justify-center mb-4 text-2xl group-hover:scale-110 transition-transform">
+                    🔒
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Security</h3>
+                <p class="text-gray-600 text-sm">Change your password and manage your account security.</p>
+            </a>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}E-Books - NextMenta Insights{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="bg-blue-900 text-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Expert E-Books</h1>
+        <p class="text-xl text-blue-100 max-w-2xl mx-auto mb-10">
+            Actionable guides and playbooks to help you navigate the complexities of modern business and technology.
+        </p>
+    </div>
+</section>
+
+<!-- Featured -->
+{% if featured_ebooks %}
+<section class="py-16 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {% for book in featured_ebooks %}
+                <div class="relative group perspective">
+                    <div
+                        class="aspect-[2/3] bg-gray-200 rounded-r-lg shadow-xl overflow-hidden transform transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl">
+                        {% if book.cover_image %}
+                        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="w-full h-full object-cover">
+                        {% else %}
+                        <div class="w-full h-full bg-blue-800 flex flex-col p-8 text-white">
+                            <div class="flex-1"></div>
+                            <div class="font-bold text-2xl leading-tight mb-2">{{ book.title }}</div>
+                            <div class="text-sm opacity-80">By {{ book.author.name }}</div>
+                        </div>
+                        {% endif %}
+
+                        <div
+                            class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="#"
+                                class="px-6 py-3 bg-white text-gray-900 font-bold rounded-full transform scale-90 group-hover:scale-100 transition-transform">Download</a>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <h3 class="font-bold text-gray-900 text-lg">{{ book.title }}</h3>
+                        <p class="text-sm text-gray-500">{{ book.page_count }} pages • PDF</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- All Ebooks -->
+<section class="py-16 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">All Guides & E-Books</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {% for book in ebooks %}
+                <div
+                    class="bg-white p-4 rounded-lg border border-gray-200 flex gap-4 hover:border-blue-500 transition-colors">
+                    <div class="w-20 h-28 bg-gray-200 rounded flex-shrink-0 overflow-hidden shadow-sm">
+                        {% if book.cover_image %}
+                        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <h3 class="font-bold text-gray-900 text-sm mb-2 line-clamp-2">{{ book.title }}</h3>
+                        <p class="text-xs text-gray-500 mb-3 line-clamp-2">{{ book.description }}</p>
+                        <a href="#"
+                            class="mt-auto text-xs font-bold text-blue-600 uppercase tracking-wide hover:underline">Download</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

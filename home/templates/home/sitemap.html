@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+
+{% block title %}Sitemap - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.02]"
+        style="background-image: radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-8" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-2 text-sm">
+                        <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li class="text-gray-900 font-medium">Sitemap</li>
+                    </ol>
+                </nav>
+
+                <!-- Hero Content -->
+                <div class="space-y-6">
+                    <h1
+                        class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                        Sitemap
+                    </h1>
+
+                    <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-3xl font-light">
+                        Find everything you're looking for on our website
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sitemap Content -->
+<section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+                <!-- Home -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Home</h2>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'home:index' %}" class="text-gray-700 hover:text-gray-900">Home</a></li>
+                        <li><a href="{% url 'home:contact' %}" class="text-gray-700 hover:text-gray-900">Contact</a>
+                        </li>
+                        <li><a href="{% url 'home:privacy_policy' %}" class="text-gray-700 hover:text-gray-900">Privacy
+                                Policy</a></li>
+                        <li><a href="{% url 'home:terms_of_service' %}" class="text-gray-700 hover:text-gray-900">Terms
+                                of Service</a></li>
+                        <li><a href="{% url 'home:cookie_policy' %}" class="text-gray-700 hover:text-gray-900">Cookie
+                                Policy</a></li>
+                        <li><a href="{% url 'home:accessibility' %}"
+                                class="text-gray-700 hover:text-gray-900">Accessibility</a></li>
+                        <li><a href="{% url 'home:sitemap' %}" class="text-gray-700 hover:text-gray-900">Sitemap</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Services</h2>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'services:home' %}" class="text-gray-700 hover:text-gray-900">All
+                                Services</a></li>
+                        <li><a href="{% url 'services:strategy_consulting' %}"
+                                class="text-gray-700 hover:text-gray-900">Strategy & Consulting</a></li>
+                        <li><a href="{% url 'services:digital_transformation' %}"
+                                class="text-gray-700 hover:text-gray-900">Digital Transformation</a></li>
+                        <li><a href="{% url 'services:engineering' %}"
+                                class="text-gray-700 hover:text-gray-900">Engineering</a></li>
+                        <li><a href="{% url 'services:software_development' %}"
+                                class="text-gray-700 hover:text-gray-900">Software Development</a></li>
+                        <li><a href="{% url 'services:cloud_services' %}"
+                                class="text-gray-700 hover:text-gray-900">Cloud Services</a></li>
+                        <li><a href="{% url 'services:cloud_migration' %}"
+                                class="text-gray-700 hover:text-gray-900">Cloud Migration</a></li>
+                        <li><a href="{% url 'services:ai_data' %}" class="text-gray-700 hover:text-gray-900">AI &
+                                Data</a></li>
+                        <li><a href="{% url 'services:machine_learning' %}"
+                                class="text-gray-700 hover:text-gray-900">Machine Learning</a></li>
+                        <li><a href="{% url 'services:cyber_security' %}"
+                                class="text-gray-700 hover:text-gray-900">Cybersecurity</a></li>
+                        <li><a href="{% url 'services:customer_experience' %}"
+                                class="text-gray-700 hover:text-gray-900">Customer Experience</a></li>
+                        <li><a href="{% url 'services:ux_design' %}" class="text-gray-700 hover:text-gray-900">UX
+                                Design</a></li>
+                        <li><a href="{% url 'services:managed_services' %}"
+                                class="text-gray-700 hover:text-gray-900">Managed Services</a></li>
+                        <li><a href="{% url 'services:emerging_tech' %}"
+                                class="text-gray-700 hover:text-gray-900">Emerging Technologies</a></li>
+                    </ul>
+                </div>
+
+                <!-- Industries -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Industries</h2>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'industries:home' %}" class="text-gray-700 hover:text-gray-900">All
+                                Industries</a></li>
+                        <li><a href="{% url 'industries:detail' 'financial-services' %}"
+                                class="text-gray-700 hover:text-gray-900">Financial Services</a></li>
+                        <li><a href="{% url 'industries:detail' 'banking' %}"
+                                class="text-gray-700 hover:text-gray-900">Banking</a></li>
+                        <li><a href="{% url 'industries:detail' 'healthcare' %}"
+                                class="text-gray-700 hover:text-gray-900">Healthcare</a></li>
+                        <li><a href="{% url 'industries:detail' 'retail' %}"
+                                class="text-gray-700 hover:text-gray-900">Retail</a></li>
+                        <li><a href="{% url 'industries:detail' 'ecommerce' %}"
+                                class="text-gray-700 hover:text-gray-900">E-commerce</a></li>
+                        <li><a href="{% url 'industries:detail' 'manufacturing' %}"
+                                class="text-gray-700 hover:text-gray-900">Manufacturing</a></li>
+                        <li><a href="{% url 'industries:detail' 'automotive' %}"
+                                class="text-gray-700 hover:text-gray-900">Automotive</a></li>
+                        <li><a href="{% url 'industries:detail' 'energy' %}"
+                                class="text-gray-700 hover:text-gray-900">Energy</a></li>
+                        <li><a href="{% url 'industries:detail' 'travel-hospitality' %}"
+                                class="text-gray-700 hover:text-gray-900">Travel & Hospitality</a></li>
+                        <li><a href="{% url 'industries:detail' 'public-sector' %}"
+                                class="text-gray-700 hover:text-gray-900">Public Sector</a></li>
+                        <li><a href="{% url 'industries:detail' 'software-hightech' %}"
+                                class="text-gray-700 hover:text-gray-900">Software & High-Tech</a></li>
+                    </ul>
+                </div>
+
+                <!-- Insights -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Insights</h2>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'insights:home' %}" class="text-gray-700 hover:text-gray-900">All
+                                Insights</a></li>
+                        <li><a href="{% url 'insights:articles' %}"
+                                class="text-gray-700 hover:text-gray-900">Articles</a></li>
+                        <li><a href="{% url 'insights:case_studies' %}" class="text-gray-700 hover:text-gray-900">Case
+                                Studies</a></li>
+                        <li><a href="{% url 'insights:blogs' %}" class="text-gray-700 hover:text-gray-900">Blogs</a>
+                        </li>
+                        <li><a href="{% url 'insights:reports' %}" class="text-gray-700 hover:text-gray-900">Reports</a>
+                        </li>
+                        <li><a href="{% url 'insights:whitepapers' %}"
+                                class="text-gray-700 hover:text-gray-900">Whitepapers</a></li>
+                        <li><a href="{% url 'insights:tech_trends' %}" class="text-gray-700 hover:text-gray-900">Tech
+                                Trends</a></li>
+                        <li><a href="{% url 'insights:ai_insights' %}" class="text-gray-700 hover:text-gray-900">AI
+                                Insights</a></li>
+                        <li><a href="{% url 'insights:podcasts' %}"
+                                class="text-gray-700 hover:text-gray-900">Podcasts</a></li>
+                        <li><a href="{% url 'insights:videos' %}" class="text-gray-700 hover:text-gray-900">Videos</a>
+                        </li>
+                        <li><a href="{% url 'insights:webinars' %}"
+                                class="text-gray-700 hover:text-gray-900">Webinars</a></li>
+                        <li><a href="{% url 'insights:news' %}" class="text-gray-700 hover:text-gray-900">News</a></li>
+                        <li><a href="{% url 'insights:events' %}" class="text-gray-700 hover:text-gray-900">Events</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- About -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">About</h2>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'about:home' %}" class="text-gray-700 hover:text-gray-900">About Us</a></li>
+                        <li><a href="{% url 'about:who_we_are' %}" class="text-gray-700 hover:text-gray-900">Who We
+                                Are</a></li>
+                        <li><a href="{% url 'about:our_story' %}" class="text-gray-700 hover:text-gray-900">Our
+                                Story</a></li>
+                        <li><a href="{% url 'about:history' %}" class="text-gray-700 hover:text-gray-900">History</a>
+                        </li>
+                        <li><a href="{% url 'about:leadership' %}"
+                                class="text-gray-700 hover:text-gray-900">Leadership</a></li>
+                        <li><a href="{% url 'about:board_of_directors' %}"
+                                class="text-gray-700 hover:text-gray-900">Board of Directors</a></li>
+                        <li><a href="{% url 'about:culture' %}" class="text-gray-700 hover:text-gray-900">Culture</a>
+                        </li>
+                        <li><a href="{% url 'about:diversity_inclusion' %}"
+                                class="text-gray-700 hover:text-gray-900">Diversity & Inclusion</a></li>
+                        <li><a href="{% url 'about:locations' %}"
+                                class="text-gray-700 hover:text-gray-900">Locations</a></li>
+                        <li><a href="{% url 'about:awards' %}" class="text-gray-700 hover:text-gray-900">Awards</a></li>
+                        <li><a href="{% url 'about:partners' %}" class="text-gray-700 hover:text-gray-900">Partners</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Careers -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Careers</h2>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'careers:home' %}" class="text-gray-700 hover:text-gray-900">Careers
+                                Home</a></li>
+                        <li><a href="{% url 'careers:jobs' %}" class="text-gray-700 hover:text-gray-900">All Jobs</a>
+                        </li>
+                        <li><a href="{% url 'careers:career_paths' %}" class="text-gray-700 hover:text-gray-900">Career
+                                Paths</a></li>
+                        <li><a href="{% url 'careers:engineering_careers' %}"
+                                class="text-gray-700 hover:text-gray-900">Engineering Careers</a></li>
+                        <li><a href="{% url 'careers:design_careers' %}"
+                                class="text-gray-700 hover:text-gray-900">Design Careers</a></li>
+                        <li><a href="{% url 'careers:internships' %}"
+                                class="text-gray-700 hover:text-gray-900">Internships</a></li>
+                        <li><a href="{% url 'careers:graduate_programs' %}"
+                                class="text-gray-700 hover:text-gray-900">Graduate Programs</a></li>
+                        <li><a href="{% url 'careers:benefits' %}"
+                                class="text-gray-700 hover:text-gray-900">Benefits</a></li>
+                        <li><a href="{% url 'careers:life_at_company' %}" class="text-gray-700 hover:text-gray-900">Life
+                                at Company</a></li>
+                        <li><a href="{% url 'careers:how_we_hire' %}" class="text-gray-700 hover:text-gray-900">How We
+                                Hire</a></li>
+                        <li><a href="{% url 'careers:learning_development' %}"
+                                class="text-gray-700 hover:text-gray-900">Learning & Development</a></li>
+                    </ul>
+                </div>
+
+                <!-- Investors -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Investors</h2>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'investors:home' %}" class="text-gray-700 hover:text-gray-900">Investors
+                                Home</a></li>
+                        <li><a href="{% url 'investors:financials' %}"
+                                class="text-gray-700 hover:text-gray-900">Financials</a></li>
+                        <li><a href="{% url 'investors:annual_reports' %}"
+                                class="text-gray-700 hover:text-gray-900">Annual Reports</a></li>
+                        <li><a href="{% url 'investors:quarterly_results' %}"
+                                class="text-gray-700 hover:text-gray-900">Quarterly Results</a></li>
+                        <li><a href="{% url 'investors:stock' %}" class="text-gray-700 hover:text-gray-900">Stock
+                                Information</a></li>
+                        <li><a href="{% url 'investors:governance' %}"
+                                class="text-gray-700 hover:text-gray-900">Governance</a></li>
+                        <li><a href="{% url 'investors:board_of_directors' %}"
+                                class="text-gray-700 hover:text-gray-900">Board of Directors</a></li>
+                        <li><a href="{% url 'investors:esg' %}" class="text-gray-700 hover:text-gray-900">ESG</a></li>
+                        <li><a href="{% url 'investors:investor_events' %}"
+                                class="text-gray-700 hover:text-gray-900">Investor Events</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}News & Announcements - NextMenta{% endblock %}
+
+{% block content %}
+
+<section class="bg-white pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">Newsroom</h1>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+            Latest press releases, company announcements, and media coverage.
+        </p>
+    </div>
+</section>
+
+<section class="bg-gray-50 py-16">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white shadow rounded-lg divide-y divide-gray-100">
+                {% for item in news %}
+                <div
+                    class="p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-center hover:bg-gray-50 transition-colors">
+                    <div class="md:w-32 flex-shrink-0">
+                        <div class="text-sm font-bold text-gray-400">{{ item.published_date|date:"M d, Y" }}</div>
+                        <div
+                            class="mt-1 inline-block px-2 py-0.5 bg-gray-100 text-xs font-bold uppercase text-gray-600 rounded">
+                            {% if item.is_press_release %}Press{% else %}News{% endif %}
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">
+                            <a href="#" class="hover:text-blue-600">{{ item.title }}</a>
+                        </h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">{{ item.excerpt }}</p>
+                    </div>
+                    <div class="flex-shrink-0 hidden md:block">
+                        <svg class="w-6 h-6 text-gray-300 transform -rotate-45" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="p-12 text-center text-gray-500">No news updates at this time.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

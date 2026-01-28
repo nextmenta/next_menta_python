@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="bg-gray-900 text-white py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">How We Hire</h1>
+            <p class="text-xl text-gray-300">
+                Our hiring process is designed to be transparent, fair, and focused on finding the right fit for both
+                you and NextMenta.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Hiring Process Overview -->
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Our Hiring Process</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                We've designed a straightforward process that helps us get to know you while giving you insight into our
+                culture and expectations.
+            </p>
+        </div>
+
+        {% if hiring_stages %}
+        <!-- Hiring Stages -->
+        <div class="max-w-4xl mx-auto">
+            {% for stage in hiring_stages %}
+            <div class="relative mb-8 last:mb-0">
+                <!-- Connector Line (except for last item) -->
+                {% if not forloop.last %}
+                <div class="absolute left-8 top-20 bottom-0 w-0.5 bg-gray-200 -mb-8"></div>
+                {% endif %}
+
+                <div class="flex gap-6">
+                    <!-- Stage Number -->
+                    <div class="flex-shrink-0">
+                        <div
+                            class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center text-white font-bold text-xl relative z-10">
+                            {{ stage.order }}
+                        </div>
+                    </div>
+
+                    <!-- Stage Content -->
+                    <div class="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-2xl font-bold text-gray-900">{{ stage.title }}</h3>
+                            {% if stage.duration %}
+                            <span
+                                class="inline-block px-3 py-1 bg-white border border-gray-300 rounded-md text-sm font-semibold text-gray-700">
+                                {{ stage.duration }}
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <p class="text-gray-700 mb-4">{{ stage.description }}</p>
+
+                        {% if stage.tips %}
+                        <div class="bg-white border-l-4 border-gray-900 p-4 rounded">
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-gray-900 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Tips for Success</h4>
+                                    <p class="text-gray-600 text-sm">{{ stage.tips }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Default Hiring Process (when no stages in database) -->
+        <div class="max-w-4xl mx-auto">
+            <!-- Stage 1 -->
+            <div class="relative mb-8">
+                <div class="absolute left-8 top-20 bottom-0 w-0.5 bg-gray-200 -mb-8"></div>
+                <div class="flex gap-6">
+                    <div class="flex-shrink-0">
+                        <div
+                            class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center text-white font-bold text-xl relative z-10">
+                            1</div>
+                    </div>
+                    <div class="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-2xl font-bold text-gray-900">Application Review</h3>
+                            <span
+                                class="inline-block px-3 py-1 bg-white border border-gray-300 rounded-md text-sm font-semibold text-gray-700">1-2
+                                days</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">Our recruiting team reviews your application and resume to assess
+                            your qualifications and experience against the role requirements.</p>
+                        <div class="bg-white border-l-4 border-gray-900 p-4 rounded">
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-gray-900 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Tips for Success</h4>
+                                    <p class="text-gray-600 text-sm">Tailor your resume to highlight relevant experience
+                                        and skills. Include specific achievements and metrics where possible.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="relative mb-8">
+                <div class="absolute left-8 top-20 bottom-0 w-0.5 bg-gray-200 -mb-8"></div>
+                <div class="flex gap-6">
+                    <div class="flex-shrink-0">
+                        <div
+                            class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center text-white font-bold text-xl relative z-10">
+                            2</div>
+                    </div>
+                    <div class="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-2xl font-bold text-gray-900">Phone Screening</h3>
+                            <span
+                                class="inline-block px-3 py-1 bg-white border border-gray-300 rounded-md text-sm font-semibold text-gray-700">30
+                                minutes</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">A brief conversation with a recruiter to discuss your background,
+                            career goals, and interest in the role.</p>
+                        <div class="bg-white border-l-4 border-gray-900 p-4 rounded">
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-gray-900 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Tips for Success</h4>
+                                    <p class="text-gray-600 text-sm">Research NextMenta beforehand. Be prepared to
+                                        discuss your experience and why you're interested in this opportunity.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="relative mb-8">
+                <div class="absolute left-8 top-20 bottom-0 w-0.5 bg-gray-200 -mb-8"></div>
+                <div class="flex gap-6">
+                    <div class="flex-shrink-0">
+                        <div
+                            class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center text-white font-bold text-xl relative z-10">
+                            3</div>
+                    </div>
+                    <div class="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-2xl font-bold text-gray-900">Technical/Skills Assessment</h3>
+                            <span
+                                class="inline-block px-3 py-1 bg-white border border-gray-300 rounded-md text-sm font-semibold text-gray-700">1-2
+                                hours</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">Depending on the role, this may include a technical interview,
+                            case study, portfolio review, or skills-based assessment.</p>
+                        <div class="bg-white border-l-4 border-gray-900 p-4 rounded">
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-gray-900 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Tips for Success</h4>
+                                    <p class="text-gray-600 text-sm">Review the job description carefully. Practice
+                                        relevant skills and be ready to explain your thought process.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="relative mb-8">
+                <div class="absolute left-8 top-20 bottom-0 w-0.5 bg-gray-200 -mb-8"></div>
+                <div class="flex gap-6">
+                    <div class="flex-shrink-0">
+                        <div
+                            class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center text-white font-bold text-xl relative z-10">
+                            4</div>
+                    </div>
+                    <div class="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-2xl font-bold text-gray-900">Team Interviews</h3>
+                            <span
+                                class="inline-block px-3 py-1 bg-white border border-gray-300 rounded-md text-sm font-semibold text-gray-700">2-3
+                                hours</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">Meet with potential team members and managers to discuss
+                            collaboration, culture fit, and role expectations.</p>
+                        <div class="bg-white border-l-4 border-gray-900 p-4 rounded">
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-gray-900 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Tips for Success</h4>
+                                    <p class="text-gray-600 text-sm">Ask thoughtful questions about the team, projects,
+                                        and company culture. Be yourself and show genuine interest.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 5 -->
+            <div class="relative">
+                <div class="flex gap-6">
+                    <div class="flex-shrink-0">
+                        <div
+                            class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center text-white font-bold text-xl relative z-10">
+                            5</div>
+                    </div>
+                    <div class="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-2xl font-bold text-gray-900">Offer & Onboarding</h3>
+                            <span
+                                class="inline-block px-3 py-1 bg-white border border-gray-300 rounded-md text-sm font-semibold text-gray-700">1-3
+                                days</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">If selected, you'll receive an offer and begin the onboarding
+                            process to join the NextMenta team!</p>
+                        <div class="bg-white border-l-4 border-gray-900 p-4 rounded">
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-gray-900 mr-3 flex-shrink-0 mt-0.5" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Tips for Success</h4>
+                                    <p class="text-gray-600 text-sm">Review the offer carefully. Don't hesitate to ask
+                                        questions or negotiate if needed. We want you to feel confident in your
+                                        decision.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Timeline -->
+<section class="py-16 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Typical Timeline</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                From application to offer, our process typically takes 2-4 weeks
+            </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto bg-white border border-gray-200 rounded-lg p-8">
+            <div class="flex items-center justify-between">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-gray-900 mb-2">Week 1</div>
+                    <p class="text-sm text-gray-600">Application & Screening</p>
+                </div>
+                <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-gray-900 mb-2">Week 2-3</div>
+                    <p class="text-sm text-gray-600">Interviews & Assessment</p>
+                </div>
+                <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-gray-900 mb-2">Week 4</div>
+                    <p class="text-sm text-gray-600">Decision & Offer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQs -->
+{% if faqs %}
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-4">
+            {% for faq in faqs %}
+            <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-2">{{ faq.question }}</h3>
+                <p class="text-gray-700">{{ faq.answer }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="py-16 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="bg-gray-900 rounded-2xl p-10 lg:p-14 text-white">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">Ready to Start Your Journey?</h2>
+            <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
+                Browse our open positions and find the perfect role for you.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'careers:jobs' %}"
+                    class="inline-flex items-center justify-center px-10 py-4 bg-white text-gray-900 rounded-md font-semibold hover:bg-gray-50">
+                    View Open Positions
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+                <a href="{% url 'careers:interview_tips' %}"
+                    class="inline-flex items-center justify-center px-10 py-4 bg-transparent text-white rounded-md font-semibold border-2 border-white hover:bg-white hover:text-gray-900">
+                    Interview Tips
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Board Committees - NextMenta Investor Relations{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-5"
+        style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:home' %}" class="text-gray-600 hover:text-gray-900">Investors</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:governance' %}" class="text-gray-600 hover:text-gray-900">Governance</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">Board Committees</span>
+            </nav>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Board Committees
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl">
+                Our Board operates through specialized committees to ensure effective oversight and governance.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Committees -->
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="space-y-8">
+                {% for committee in committees %}
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                    <div class="p-8">
+                        <div class="flex items-start gap-6">
+                            <div
+                                class="w-16 h-16 bg-gray-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-gray-900 mb-3">{{ committee.name }}</h3>
+                                <p class="text-gray-600 leading-relaxed">{{ committee.description }}</p>
+
+                                {% if committee.chair %}
+                                <div class="mt-4 pt-4 border-t border-gray-100">
+                                    <div class="text-sm text-gray-500 mb-1">Committee Chair</div>
+                                    <div class="font-medium text-gray-900">{{ committee.chair.name }}</div>
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% if committee.charter_file %}
+                            <a href="{{ committee.charter_file.url }}"
+                                class="px-4 py-2 bg-gray-900 text-white text-sm font-semibold rounded hover:bg-gray-800 flex-shrink-0">
+                                View Charter
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-16 bg-white border border-gray-200 rounded-lg">
+                    <p class="text-gray-500">Committee information will be available soon.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

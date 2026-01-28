@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Partners & Alliances - {{ company.name|default:"NextMenta" }}{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0); background-size: 40px 40px;"></div>
+    
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-8" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-2 text-sm">
+                        <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li><a href="{% url 'about:home' %}" class="text-gray-600 hover:text-gray-900">About</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li class="text-gray-900 font-medium">Partners</li>
+                    </ol>
+                </nav>
+                
+                <!-- Hero Content -->
+                <div class="space-y-6">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                        Partners & Alliances
+                    </h1>
+                    
+                    <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-3xl font-light">
+                        Strategic partnerships with industry leaders to deliver exceptional value and innovation to our clients.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Partners Grid -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            {% if partners %}
+            
+            <!-- Premium Partners -->
+            <div class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-3">
+                    <span class="w-3 h-3 bg-gray-900 rounded-full"></span>
+                    Strategic Partners
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {% for partner in partners %}
+                    <div class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="h-48 bg-gray-100 flex items-center justify-center p-8">
+                            {% if partner.logo %}
+                            <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="max-h-full max-w-full object-contain">
+                            {% else %}
+                            <div class="w-24 h-24 bg-gray-200 rounded-lg flex items-center justify-center">
+                                <span class="text-3xl font-bold text-gray-400">{{ partner.name|slice:":2"|upper }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-bold text-xl text-gray-900">{{ partner.name }}</h3>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-full">{{ partner.get_partnership_type_display }}</span>
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">{{ partner.description|truncatewords:30 }}</p>
+                            {% if partner.website %}
+                            <a href="{{ partner.website }}" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-medium text-gray-900 hover:underline">
+                                Visit Partner
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            {% else %}
+            <div class="bg-gray-50 border border-gray-200 rounded-lg p-12 text-center">
+                <div class="w-20 h-20 bg-gray-900 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Partners Coming Soon</h2>
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                    We're updating our partners page. Check back soon!
+                </p>
+                <a href="{% url 'about:home' %}" class="inline-flex items-center px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    Back to About
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Partnership Benefits -->
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Why Partner With Us</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Join our ecosystem and unlock new opportunities for growth and innovation.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg border border-gray-200">
+                    <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Market Expansion</h3>
+                    <p class="text-gray-600">Access new markets and customer segments through our global network and established presence.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg border border-gray-200">
+                    <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Joint Innovation</h3>
+                    <p class="text-gray-600">Collaborate on cutting-edge solutions and co-develop products that drive mutual success.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg border border-gray-200">
+                    <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Revenue Growth</h3>
+                    <p class="text-gray-600">Leverage joint go-to-market strategies and co-selling opportunities for accelerated growth.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 lg:py-24 bg-gray-900 text-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Become a Partner</h2>
+            <p class="text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Join our partner ecosystem and unlock new opportunities for growth and innovation.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'about:who_we_are' %}" class="px-8 py-4 bg-white text-gray-900 rounded-md font-semibold hover:bg-gray-100">
+                    Learn About Us
+                </a>
+                <a href="{% url 'about:home' %}" class="px-8 py-4 border-2 border-white text-white rounded-md font-semibold hover:bg-white/10">
+                    Contact Partnership Team
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

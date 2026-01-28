@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}History - {{ company.name|default:"NextMenta" }}{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0); background-size: 40px 40px;"></div>
+    
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-8" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-2 text-sm">
+                        <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li><a href="{% url 'about:home' %}" class="text-gray-600 hover:text-gray-900">About</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li class="text-gray-900 font-medium">History</li>
+                    </ol>
+                </nav>
+                
+                <!-- Hero Content -->
+                <div class="space-y-6">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                        Our History
+                    </h1>
+                    
+                    <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-3xl font-light">
+                        Tracing our journey from humble beginnings to becoming a global technology leader over {{ company.years_experience|default:"15" }}+ years.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline Section -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-5xl mx-auto">
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-8 lg:left-1/2 top-0 bottom-0 w-0.5 bg-gray-200 transform lg:-translate-x-1/2"></div>
+
+                <div class="space-y-16">
+                    {% for milestone in milestones %}
+                    <div class="relative">
+                        <div class="flex items-center gap-6 lg:gap-0">
+                            <div class="relative z-10 flex-shrink-0 w-16 h-16 {% if milestone.is_major %}bg-gray-900{% else %}bg-gray-700{% endif %} rounded-full flex items-center justify-center lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+                                <span class="text-white font-bold text-sm">{{ milestone.year }}</span>
+                            </div>
+                            <div class="lg:hidden flex-1 bg-gray-50 border border-gray-200 p-6">
+                                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ milestone.title }}</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed">{{ milestone.description }}</p>
+                            </div>
+                        </div>
+                        <div class="hidden lg:grid lg:grid-cols-2 lg:gap-12 lg:mt-8">
+                            {% if forloop.counter|divisibleby:2 %}
+                            <div></div>
+                            <div class="pl-16">
+                                <div class="bg-gray-50 border border-gray-200 p-6">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ milestone.title }}</h3>
+                                    <p class="text-gray-600 text-sm leading-relaxed">{{ milestone.description }}</p>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="text-right pr-16">
+                                <div class="bg-gray-50 border border-gray-200 p-6">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ milestone.title }}</h3>
+                                    <p class="text-gray-600 text-sm leading-relaxed">{{ milestone.description }}</p>
+                                </div>
+                            </div>
+                            <div></div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-12 text-gray-500">
+                        <p>Our history timeline is being updated. Check back soon!</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Stats -->
+<section class="py-16 lg:py-20 bg-gray-900 text-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">{{ company.years_experience|default:"15" }}+ Years of Growth</h2>
+                <p class="text-gray-400 text-lg">From a small team to a global company serving clients worldwide</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold mb-2">{{ company.founding_year|default:"2009" }}</div>
+                    <div class="text-sm text-gray-400">Year Founded</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold mb-2">{{ company.employees_count|default:"1000+" }}</div>
+                    <div class="text-sm text-gray-400">Team Members Today</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold mb-2">{{ company.clients_count|default:"500+" }}</div>
+                    <div class="text-sm text-gray-400">Clients Served</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold mb-2">{{ company.countries_count|default:"50+" }}</div>
+                    <div class="text-sm text-gray-400">Countries</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Be Part of Our Story</h2>
+            <p class="text-lg sm:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                Join us as we continue to write the next chapter of {{ company.name|default:"our company" }}'s journey.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'about:milestones' %}" class="px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    View Milestones
+                </a>
+                <a href="{% url 'careers:home' %}" class="px-8 py-4 bg-white text-gray-900 rounded-md font-semibold border-2 border-gray-900 hover:bg-gray-50">
+                    Join Our Team
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

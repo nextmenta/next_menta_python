@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Investor Presentations - NextMenta Investor Relations{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-5"
+        style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:home' %}" class="text-gray-600 hover:text-gray-900">Investors</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">Presentations</span>
+            </nav>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Investor Presentations
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl">
+                Access our investor presentations, earnings call slides, and conference materials.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Featured -->
+{% if featured %}
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">Featured Presentations</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {% for pres in featured %}
+                <div
+                    class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-gray-900 transition-colors">
+                    <div class="bg-gray-900 text-white p-6">
+                        <div class="text-sm opacity-80">{{ pres.get_presentation_type_display }}</div>
+                        <div class="text-lg font-bold mt-2">{{ pres.title }}</div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500 mb-3">{{ pres.presentation_date|date:"F d, Y" }}</p>
+                        {% if pres.file %}
+                        <a href="{{ pres.file.url }}"
+                            class="inline-flex items-center px-4 py-2 bg-gray-900 text-white text-sm font-semibold rounded hover:bg-gray-800">
+                            Download PDF
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- All Presentations -->
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">All Presentations</h2>
+
+            <div class="space-y-4">
+                {% for pres in presentations %}
+                <div
+                    class="flex items-center justify-between p-6 bg-white border border-gray-200 rounded-lg hover:border-gray-900 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded">{{
+                            pres.get_presentation_type_display }}</span>
+                        <div>
+                            <h3 class="font-bold text-gray-900">{{ pres.title }}</h3>
+                            <div class="text-sm text-gray-500 mt-1">
+                                {{ pres.presentation_date|date:"M d, Y" }}
+                                {% if pres.event_name %} · {{ pres.event_name }}{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% if pres.file %}
+                    <a href="{{ pres.file.url }}"
+                        class="px-4 py-2 bg-gray-900 text-white text-sm font-semibold rounded hover:bg-gray-800">
+                        Download
+                    </a>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <div class="text-center py-16 border border-gray-200 rounded-lg">
+                    <p class="text-gray-500">No presentations available at this time.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

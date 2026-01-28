@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Manufacturing Insights - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="bg-gray-800 text-white py-24 lg:py-32 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 relative z-10 text-center">
+        <h1 class="text-5xl lg:text-7xl font-bold mb-6">Manufacturing & Industry 4.0</h1>
+        <p class="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+            Building the factory of the future. IoT, predictive maintenance, and smart supply chains.
+        </p>
+    </div>
+</section>
+
+<!-- Content -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+                    {% for article in articles %}
+                    <div class="p-8 hover:bg-gray-50 transition-colors">
+                        <div
+                            class="w-12 h-12 bg-blue-100 text-blue-800 rounded flex items-center justify-center font-bold mb-6">
+                            0{{ forloop.counter }}</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 h-14 overflow-hidden">
+                            <a href="{% if article.slug %}{% url 'insights:article_detail_slug' article.slug %}{% else %}{% url 'insights:article_detail' article.id %}{% endif %}"
+                                class="hover:text-blue-600">{{ article.title }}</a>
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-6 leading-relaxed">{{ article.excerpt|truncatewords:25 }}</p>
+                        <a href="{% if article.slug %}{% url 'insights:article_detail_slug' article.slug %}{% else %}{% url 'insights:article_detail' article.id %}{% endif %}"
+                            class="text-blue-600 font-bold text-sm uppercase tracking-wider">Learn More</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if case_studies %}
+            <div class="mt-20">
+                <h2 class="text-3xl font-bold text-gray-900 mb-10 text-center">Manufacturing Success Stories</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {% for case in case_studies %}
+                    <a href="{% if case.slug %}{% url 'insights:case_study_detail_slug' case.slug %}{% else %}{% url 'insights:case_study_detail' case.id %}{% endif %}"
+                        class="block group">
+                        <div class="aspect-[4/3] bg-gray-200 rounded-lg overflow-hidden mb-4 relative">
+                            {% if case.featured_image %}
+                            <img src="{{ case.featured_image.url }}"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            {% endif %}
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold">
+                                View Case Study
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg text-center group-hover:text-blue-600">{{ case.title
+                            }}</h3>
+                        <p class="text-center text-gray-500 text-sm">{{ case.client_name }}</p>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Research - NextMenta Insights{% endblock %}
+
+{% block content %}
+
+<div class="bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-12 lg:py-20">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-4xl font-bold mb-8">Research Library</h1>
+
+            <!-- Tabs -->
+            <div class="border-b border-gray-200 mb-8">
+                <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                    <a href="#"
+                        class="border-blue-500 text-blue-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">All
+                        Research</a>
+                    <a href="#"
+                        class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Market
+                        Analysis</a>
+                    <a href="#"
+                        class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Benzhmarks</a>
+                </nav>
+            </div>
+
+            <!-- List -->
+            <div class="space-y-12">
+                {% for report in reports %}
+                <div class="flex flex-col md:flex-row gap-8 items-start">
+                    <div class="w-full md:w-1/4 aspect-[3/4] bg-gray-100 rounded border border-gray-200">
+                        {% if report.cover_image %}
+                        <img src="{{ report.cover_image.url }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+                    <div class="w-full md:w-3/4">
+                        <div class="text-sm text-blue-600 font-bold uppercase tracking-wider mb-2">{{
+                            report.get_report_type_display }}</div>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">{{ report.title }}</h2>
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">{{ report.description }}</p>
+
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            {% for tag in report.tags.all %}
+                            <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">{{ tag.name }}</span>
+                            {% endfor %}
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button
+                                class="px-6 py-3 bg-blue-600 text-white font-bold rounded hover:bg-blue-700">Download
+                                PDF</button>
+                            <button
+                                class="px-6 py-3 border border-gray-300 text-gray-700 font-bold rounded hover:bg-gray-50">View
+                                Summary</button>
+                        </div>
+                    </div>
+                </div>
+                <hr class="border-gray-200">
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+
+<section class="bg-gray-900 text-white py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">{{ page_title }}</h1>
+            <p class="text-xl text-gray-300">Discover opportunities and resources to advance your career at NextMenta.</p>
+        </div>
+    </div>
+</section>
+
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center py-12">
+            <div class="text-6xl mb-6">🚀</div>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                This page features dynamic content. Add data via the admin panel to see it here.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'careers:jobs' %}" class="inline-flex items-center px-6 py-3 bg-gray-900 text-white font-semibold rounded-md hover:bg-gray-800">
+                    View Open Positions
+                </a>
+                <a href="{% url 'careers:home' %}" class="inline-flex items-center px-6 py-3 bg-white text-gray-900 font-semibold rounded-md border-2 border-gray-900 hover:bg-gray-50">
+                    Back to Careers Home
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-16 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="bg-gray-900 rounded-2xl p-10 lg:p-14 text-white">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">Ready to Join Us?</h2>
+            <p class="text-lg text-gray-300 mb-8">Explore our opportunities and take the next step in your career.</p>
+            <a href="{% url 'careers:jobs' %}" class="inline-flex items-center justify-center px-10 py-4 bg-white text-gray-900 rounded-md font-semibold hover:bg-gray-50">
+                Browse All Jobs
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

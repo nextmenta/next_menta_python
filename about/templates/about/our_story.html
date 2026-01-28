@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block title %}Our Story - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0); background-size: 40px 40px;"></div>
+    
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-8" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-2 text-sm">
+                        <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li><a href="{% url 'about:home' %}" class="text-gray-600 hover:text-gray-900">About</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li class="text-gray-900 font-medium">Our Story</li>
+                    </ol>
+                </nav>
+                
+                <!-- Hero Content -->
+                <div class="space-y-6">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                        Our Story
+                    </h1>
+                    
+                    <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-3xl font-light">
+                        From a bold vision to a global technology leader — discover the journey that shaped NextMenta into who we are today.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- The Beginning -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div>
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4 block">Chapter 1</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+                        The Beginning
+                    </h2>
+                    <div class="space-y-4 text-gray-600 leading-relaxed">
+                        <p>
+                            NextMenta was founded in 2009 by a group of visionary technologists who believed that technology could be a powerful force for business transformation. Starting from a small office with just five people, we had a simple but ambitious mission: to help enterprises harness the power of emerging technologies.
+                        </p>
+                        <p>
+                            In those early days, we focused on custom software development and IT consulting, working closely with local businesses to understand their challenges and craft tailored solutions. Our commitment to quality and client satisfaction quickly set us apart in a competitive market.
+                        </p>
+                        <p>
+                            What started as a small consulting firm has grown into a global technology company, but our core values remain the same: innovation, integrity, and a relentless focus on client success.
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-gray-900 p-8 lg:p-12 text-white">
+                    <div class="text-6xl lg:text-8xl font-bold mb-4">2009</div>
+                    <h3 class="text-2xl font-bold mb-4">Founded with a Vision</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Five passionate technologists came together with a shared dream of transforming how businesses leverage technology. From day one, we committed to excellence and innovation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Growth & Evolution -->
+<section class="py-16 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 lg:mb-16">
+                <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4 block">Chapter 2</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Growth & Evolution
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Key milestones that defined our journey from a startup to a global enterprise.
+                </p>
+            </div>
+
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-8 lg:left-1/2 top-0 bottom-0 w-0.5 bg-gray-300 transform lg:-translate-x-1/2"></div>
+
+                <div class="space-y-12">
+                    <!-- 2009 -->
+                    <div class="relative flex items-start lg:items-center gap-6 lg:gap-12">
+                        <div class="lg:w-1/2 lg:text-right lg:pr-12 hidden lg:block">
+                            <div class="bg-white border border-gray-200 p-6">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Company Founded</h3>
+                                <p class="text-gray-600 text-sm">Started with 5 employees in a small office, focused on custom software development.</p>
+                            </div>
+                        </div>
+                        <div class="relative z-10 flex-shrink-0 w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">2009</span>
+                        </div>
+                        <div class="lg:w-1/2 lg:pl-12">
+                            <div class="bg-white border border-gray-200 p-6 lg:hidden">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Company Founded</h3>
+                                <p class="text-gray-600 text-sm">Started with 5 employees in a small office, focused on custom software development.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2012 -->
+                    <div class="relative flex items-start lg:items-center gap-6 lg:gap-12">
+                        <div class="lg:w-1/2 lg:text-right lg:pr-12 hidden lg:block"></div>
+                        <div class="relative z-10 flex-shrink-0 w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">2012</span>
+                        </div>
+                        <div class="lg:w-1/2 lg:pl-12">
+                            <div class="bg-white border border-gray-200 p-6">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">First Major Enterprise Client</h3>
+                                <p class="text-gray-600 text-sm">Landed our first Fortune 500 client, marking our entry into enterprise solutions.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2015 -->
+                    <div class="relative flex items-start lg:items-center gap-6 lg:gap-12">
+                        <div class="lg:w-1/2 lg:text-right lg:pr-12 hidden lg:block">
+                            <div class="bg-white border border-gray-200 p-6">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Global Expansion</h3>
+                                <p class="text-gray-600 text-sm">Opened offices in Europe and Asia, expanding our global footprint to 20+ countries.</p>
+                            </div>
+                        </div>
+                        <div class="relative z-10 flex-shrink-0 w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">2015</span>
+                        </div>
+                        <div class="lg:w-1/2 lg:pl-12">
+                            <div class="bg-white border border-gray-200 p-6 lg:hidden">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Global Expansion</h3>
+                                <p class="text-gray-600 text-sm">Opened offices in Europe and Asia, expanding our global footprint to 20+ countries.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2018 -->
+                    <div class="relative flex items-start lg:items-center gap-6 lg:gap-12">
+                        <div class="lg:w-1/2 lg:text-right lg:pr-12 hidden lg:block"></div>
+                        <div class="relative z-10 flex-shrink-0 w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">2018</span>
+                        </div>
+                        <div class="lg:w-1/2 lg:pl-12">
+                            <div class="bg-white border border-gray-200 p-6">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">AI & Cloud Practice Launch</h3>
+                                <p class="text-gray-600 text-sm">Established dedicated practices for AI/ML and cloud transformation services.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2020 -->
+                    <div class="relative flex items-start lg:items-center gap-6 lg:gap-12">
+                        <div class="lg:w-1/2 lg:text-right lg:pr-12 hidden lg:block">
+                            <div class="bg-white border border-gray-200 p-6">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">500+ Clients Milestone</h3>
+                                <p class="text-gray-600 text-sm">Reached a landmark of serving 500+ clients across 50+ countries worldwide.</p>
+                            </div>
+                        </div>
+                        <div class="relative z-10 flex-shrink-0 w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">2020</span>
+                        </div>
+                        <div class="lg:w-1/2 lg:pl-12">
+                            <div class="bg-white border border-gray-200 p-6 lg:hidden">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">500+ Clients Milestone</h3>
+                                <p class="text-gray-600 text-sm">Reached a landmark of serving 500+ clients across 50+ countries worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2024 -->
+                    <div class="relative flex items-start lg:items-center gap-6 lg:gap-12">
+                        <div class="lg:w-1/2 lg:text-right lg:pr-12 hidden lg:block"></div>
+                        <div class="relative z-10 flex-shrink-0 w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold">2024</span>
+                        </div>
+                        <div class="lg:w-1/2 lg:pl-12">
+                            <div class="bg-white border border-gray-200 p-6">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Innovation Leadership</h3>
+                                <p class="text-gray-600 text-sm">Recognized as a leader in digital transformation and AI-powered solutions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Philosophy -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="order-2 lg:order-1 bg-gray-50 border border-gray-200 p-8 lg:p-12">
+                    <div class="grid grid-cols-1 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Innovation</h4>
+                                <p class="text-gray-600 text-sm">Constantly pushing boundaries and exploring new possibilities.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Integrity</h4>
+                                <p class="text-gray-600 text-sm">Building trust through honesty and transparency.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Collaboration</h4>
+                                <p class="text-gray-600 text-sm">Working together to achieve extraordinary results.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Excellence</h4>
+                                <p class="text-gray-600 text-sm">Striving for the highest standards in everything we do.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4 block">Chapter 3</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+                        Our Philosophy
+                    </h2>
+                    <div class="space-y-4 text-gray-600 leading-relaxed">
+                        <p>
+                            At the heart of NextMenta lies a simple belief: technology should empower people and organizations to achieve their full potential. This philosophy has guided every decision we've made since day one.
+                        </p>
+                        <p>
+                            We don't just build solutions; we build relationships. We take the time to understand our clients' unique challenges, industries, and aspirations. This deep understanding enables us to create solutions that truly make a difference.
+                        </p>
+                        <p>
+                            Our commitment to continuous learning and improvement keeps us at the forefront of technology. We invest heavily in our people, ensuring they have the skills and knowledge to deliver exceptional results.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Looking Forward -->
+<section class="py-16 lg:py-24 bg-gray-900 text-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4 block">Chapter 4</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                    Looking Forward
+                </h2>
+                <p class="text-xl text-gray-300 leading-relaxed mb-8">
+                    As we look to the future, we're more excited than ever about the possibilities ahead. We're investing in emerging technologies like AI, blockchain, and quantum computing to help our clients stay ahead of the curve.
+                </p>
+                <p class="text-lg text-gray-400 leading-relaxed mb-12">
+                    But no matter how much we grow or how technology evolves, our core mission remains unchanged: to be the trusted partner that helps organizations transform and thrive in the digital age.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="{% url 'about:leadership' %}" class="px-8 py-4 bg-white text-gray-900 rounded-md font-semibold hover:bg-gray-100">
+                        Meet Our Leadership
+                    </a>
+                    <a href="{% url 'about:history' %}" class="px-8 py-4 bg-transparent text-white rounded-md font-semibold border-2 border-white hover:bg-white hover:text-gray-900">
+                        View Full History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

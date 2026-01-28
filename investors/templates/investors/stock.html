@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Stock Information - NextMenta Investor Relations{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-5"
+        style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:home' %}" class="text-gray-600 hover:text-gray-900">Investors</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">Stock Information</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                        Stock Information
+                    </h1>
+                    <p class="text-xl text-gray-600">
+                        Real-time stock quotes, historical performance, and dividend information for NextMenta Inc.
+                    </p>
+                </div>
+
+                <!-- Stock Ticker Card -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-gray-600 text-sm font-medium">NextMenta Inc.</span>
+                        <span class="px-3 py-1 bg-gray-900 text-white rounded-md text-xs font-bold">{{ stock.exchange
+                            }}: {{ stock.ticker_symbol }}</span>
+                    </div>
+                    <div class="text-5xl font-bold text-gray-900 mb-2">${{ stock.current_price }}</div>
+                    <div class="flex items-center gap-2 text-gray-600 mb-6">
+                        {% if stock.price_change >= 0 %}
+                        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 11l5-5m0 0l5 5m-5-5v12" />
+                        </svg>
+                        <span class="text-lg font-semibold text-green-600">+${{ stock.price_change }} (+{{
+                            stock.price_change_percent }}%)</span>
+                        {% else %}
+                        <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 13l-5 5m0 0l-5-5m5 5V6" />
+                        </svg>
+                        <span class="text-lg font-semibold text-red-600">${{ stock.price_change }} ({{
+                            stock.price_change_percent }}%)</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-6 border-t border-gray-200">
+                        <div>
+                            <div class="text-gray-600 text-xs mb-1">52 Week High</div>
+                            <div class="text-gray-900 font-semibold">${{ stock.week_52_high }}</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-600 text-xs mb-1">52 Week Low</div>
+                            <div class="text-gray-900 font-semibold">${{ stock.week_52_low }}</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-600 text-xs mb-1">Market Cap</div>
+                            <div class="text-gray-900 font-semibold">{{ stock.market_cap }}</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-600 text-xs mb-1">Volume</div>
+                            <div class="text-gray-900 font-semibold">{{ stock.volume }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links -->
+<section class="py-12 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="{% url 'investors:stock_history' %}"
+                    class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors flex items-center gap-4">
+                    <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-bold text-gray-900">Stock History</div>
+                        <div class="text-sm text-gray-600">Historical price data</div>
+                    </div>
+                </a>
+                <a href="{% url 'investors:dividends' %}"
+                    class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors flex items-center gap-4">
+                    <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-bold text-gray-900">Dividends</div>
+                        <div class="text-sm text-gray-600">Dividend history & policy</div>
+                    </div>
+                </a>
+                <a href="{% url 'investors:shareholder_info' %}"
+                    class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors flex items-center gap-4">
+                    <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-bold text-gray-900">Shareholder Services</div>
+                        <div class="text-sm text-gray-600">Transfer agent info</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Market Data -->
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">Market Data</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+                    <div class="text-sm text-gray-600 mb-2">P/E Ratio</div>
+                    <div class="text-2xl font-bold text-gray-900">{{ stock.pe_ratio|default:"-" }}</div>
+                </div>
+                <div class="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+                    <div class="text-sm text-gray-600 mb-2">EPS</div>
+                    <div class="text-2xl font-bold text-gray-900">{{ stock.eps|default:"-" }}</div>
+                </div>
+                <div class="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+                    <div class="text-sm text-gray-600 mb-2">Avg Volume</div>
+                    <div class="text-2xl font-bold text-gray-900">{{ stock.avg_volume|default:"-" }}</div>
+                </div>
+                <div class="bg-gray-50 border border-gray-200 p-6 rounded-lg">
+                    <div class="text-sm text-gray-600 mb-2">Market Cap</div>
+                    <div class="text-2xl font-bold text-gray-900">{{ stock.market_cap|default:"-" }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Dividends -->
+{% if dividends %}
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-bold text-gray-900">Recent Dividends</h2>
+                <a href="{% url 'investors:dividends' %}"
+                    class="text-gray-900 font-semibold text-sm flex items-center hover:underline">
+                    View All
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="overflow-x-auto bg-white border border-gray-200 rounded-lg">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-gray-900 text-white">
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Period</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Amount/Share</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Declaration</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Record Date</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Payment Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {% for div in dividends %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-900">{{ div.quarter }} {{ div.year }}</td>
+                            <td class="px-6 py-4 text-gray-900 font-semibold">${{ div.amount_per_share }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ div.declaration_date|date:"M d, Y" }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ div.record_date|date:"M d, Y" }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ div.payment_date|date:"M d, Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

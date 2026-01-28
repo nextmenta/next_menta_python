@@ -1,0 +1,575 @@
+{% extends "base.html" %}
+
+{% block title %}Investor Relations - NextMenta{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
+    <!-- Subtle dot pattern overlay -->
+    <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="text-gray-900 space-y-8">
+                    <nav class="flex items-center space-x-2 text-sm mb-4" aria-label="Breadcrumb">
+                        <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900 transition-colors">Home</a>
+                        <span class="text-gray-400">/</span>
+                        <span class="text-gray-900 font-medium">Investors</span>
+                    </nav>
+                    
+                    <div class="space-y-6">
+                        <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.1] tracking-tight">
+                            Investor
+                            <span class="block text-gray-900">Relations</span>
+                        </h1>
+                        
+                        <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-2xl">
+                            Transparent communication, comprehensive financial information, and strategic insights for our valued investors and shareholders.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-4 pt-4">
+                            <a href="{% url 'investors:financials' %}" class="inline-flex items-center px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                                View Financials
+                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </a>
+                            <a href="{% url 'investors:stock' %}" class="px-8 py-4 bg-white text-gray-900 rounded-md font-semibold border-2 border-gray-900 hover:bg-gray-50">
+                                Stock Information
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content - Stock Ticker -->
+                <div class="relative">
+                    <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-gray-600 text-sm font-medium">NextMenta Inc.</span>
+                                <span class="px-3 py-1 bg-gray-900 text-white rounded-md text-xs font-bold">NYSE: NXT</span>
+                            </div>
+                            <div class="text-5xl font-bold text-gray-900 mb-2">$142.50</div>
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                                <span class="text-lg font-semibold">+2.45 (+1.75%)</span>
+                                <span class="text-gray-500 text-sm">Today</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 pt-6 border-t border-gray-200">
+                            <div>
+                                <div class="text-gray-600 text-xs mb-1">52 Week High</div>
+                                <div class="text-gray-900 font-semibold">$158.20</div>
+                            </div>
+                            <div>
+                                <div class="text-gray-600 text-xs mb-1">52 Week Low</div>
+                                <div class="text-gray-900 font-semibold">$98.50</div>
+                            </div>
+                            <div>
+                                <div class="text-gray-600 text-xs mb-1">Market Cap</div>
+                                <div class="text-gray-900 font-semibold">$14.2B</div>
+                            </div>
+                            <div>
+                                <div class="text-gray-600 text-xs mb-1">Volume</div>
+                                <div class="text-gray-900 font-semibold">2.4M</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Metrics -->
+<section class="py-16 lg:py-20 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">$2.4B</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Annual Revenue</div>
+                    <div class="text-xs text-gray-600 mt-1 font-semibold">↑ 18% YoY</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">$485M</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Net Income</div>
+                    <div class="text-xs text-gray-600 mt-1 font-semibold">↑ 22% YoY</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">$14.2B</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Market Cap</div>
+                    <div class="text-xs text-gray-600 mt-1 font-semibold">↑ 15% YoY</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-2">500+</div>
+                    <div class="text-sm lg:text-base text-gray-600 font-medium">Enterprise Clients</div>
+                    <div class="text-xs text-gray-600 mt-1 font-semibold">↑ 12% YoY</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Access -->
+<section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Investor Resources
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Access financial reports, stock information, and corporate governance documents
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Financial Reporting -->
+                <a href="{% url 'investors:financials' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Financial Reporting</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Annual reports, quarterly results, earnings releases, and SEC filings.</p>
+                    <div class="flex items-center text-gray-900 font-semibold text-sm">
+                        <span>View Financials</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Stock Information -->
+                <a href="{% url 'investors:stock' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Stock Information</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Real-time stock quotes, historical data, and dividend information.</p>
+                    <div class="flex items-center text-gray-900 font-semibold text-sm">
+                        <span>View Stock Info</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Corporate Governance -->
+                <a href="{% url 'investors:governance' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Governance</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Board of directors, committees, and corporate policies.</p>
+                    <div class="flex items-center text-gray-900 font-semibold text-sm">
+                        <span>View Governance</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- ESG -->
+                <a href="{% url 'investors:esg' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">ESG</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Environmental, social, and governance initiatives and reports.</p>
+                    <div class="flex items-center text-gray-900 font-semibold text-sm">
+                        <span>View ESG</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Presentations -->
+                <a href="{% url 'investors:presentations' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Presentations</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Investor presentations, webcasts, and conference call recordings.</p>
+                    <div class="flex items-center text-gray-900 font-semibold text-sm">
+                        <span>View Presentations</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Shareholder Services -->
+                <a href="{% url 'investors:shareholder_info' %}" class="group bg-white border border-gray-200 p-8 hover:border-gray-900">
+                    <div class="w-16 h-16 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Shareholder Services</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Transfer agent information and shareholder contact details.</p>
+                    <div class="flex items-center text-gray-900 font-semibold text-sm">
+                        <span>View Services</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Financial Results -->
+<section class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-12">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                        Recent Financial Highlights
+                    </h2>
+                    <p class="text-lg text-gray-600">
+                        Q4 2024 Financial Results
+                    </p>
+                </div>
+                <a href="{% url 'investors:quarterly_results' %}" class="hidden lg:flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    View All Results
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white border border-gray-200 rounded-xl p-8">
+                    <div class="text-sm text-gray-600 font-semibold mb-2">Revenue</div>
+                    <div class="text-4xl font-bold text-gray-900 mb-2">$625M</div>
+                    <div class="flex items-center gap-2 text-gray-600 text-sm font-semibold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                        +18% YoY
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-xl p-8">
+                    <div class="text-sm text-gray-600 font-semibold mb-2">Net Income</div>
+                    <div class="text-4xl font-bold text-gray-900 mb-2">$128M</div>
+                    <div class="flex items-center gap-2 text-gray-600 text-sm font-semibold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                        +22% YoY
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-xl p-8">
+                    <div class="text-sm text-gray-600 font-semibold mb-2">EPS</div>
+                    <div class="text-4xl font-bold text-gray-900 mb-2">$2.85</div>
+                    <div class="flex items-center gap-2 text-gray-600 text-sm font-semibold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                        +20% YoY
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-xl p-8">
+                    <div class="text-sm text-gray-600 font-semibold mb-2">Free Cash Flow</div>
+                    <div class="text-4xl font-bold text-gray-900 mb-2">$185M</div>
+                    <div class="flex items-center gap-2 text-gray-600 text-sm font-semibold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                        +25% YoY
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="{% url 'investors:quarterly_results' %}" class="inline-flex items-center px-8 py-4 bg-gray-900 text-white rounded-md font-semibold hover:bg-gray-800">
+                    View All Quarterly Results
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Detailed Sections -->
+<section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Explore Investor Resources
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Comprehensive information for current and prospective investors
+                </p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Financial Reporting -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Financial Reporting</h3>
+                            <p class="text-sm text-gray-500 mt-1">5 resources</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Access comprehensive financial reports, quarterly earnings, annual reports, and SEC filings.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <a href="{% url 'investors:financials' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Financials</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:annual_reports' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Annual Reports</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:quarterly_results' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Quarterly Results</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:earnings_releases' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Earnings Releases</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:sec_filings' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">SEC Filings</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stock Information -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Stock Information</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 resources</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Real-time stock quotes, historical performance data, and dividend information.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'investors:stock' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Stock</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:stock_history' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Stock History</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:dividends' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Dividends</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Corporate Governance -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Corporate Governance</h3>
+                            <p class="text-sm text-gray-500 mt-1">4 resources</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Information about our board of directors, governance structure, and corporate policies.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <a href="{% url 'investors:governance' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Governance</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:board_of_directors' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Board of Directors</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:board_committees' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Board Committees</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:corporate_policies' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Corporate Policies</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ESG -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">ESG</h3>
+                            <p class="text-sm text-gray-500 mt-1">3 resources</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Our commitment to environmental, social, and governance excellence.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'investors:esg' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">ESG</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:sustainability_reports' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Sustainability Reports</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:csr' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">CSR</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- More Resources -->
+                <div class="bg-white border border-gray-200 p-8 lg:p-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">More Resources</h3>
+                            <p class="text-sm text-gray-500 mt-1">6 resources</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 max-w-3xl text-[15px] leading-relaxed">Presentations, events, shareholder services, and frequently asked questions.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <a href="{% url 'investors:presentations' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Presentations</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:investor_resources' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Investor Resources</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:investor_faq' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">FAQ</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:investor_events' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Investor Events</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:webcasts' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Webcasts</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <a href="{% url 'investors:shareholder_info' %}" class="group flex items-center justify-between p-4 border border-gray-200 hover:border-gray-900">
+                            <span class="text-gray-700 font-medium text-sm">Shareholder Info</span>
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-20 lg:py-28 bg-gray-900">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center text-white">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                Investor Relations Contact
+            </h2>
+            <p class="text-lg sm:text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+                Have questions? Our investor relations team is here to help.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'investors:shareholder_contacts' %}" class="px-10 py-5 bg-white text-gray-900 rounded-md font-bold text-lg hover:bg-gray-50">
+                    Contact Investor Relations
+                </a>
+                <a href="{% url 'investors:investor_faq' %}" class="px-10 py-5 bg-white/10 border-2 border-white/30 text-white rounded-md font-bold text-lg hover:bg-white/20">
+                    View FAQ
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

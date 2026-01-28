@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Financial Reports - NextMenta Investor Relations{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px); background-size: 40px 40px;"></div>
+    
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900 transition-colors">Home</a>
+                <span class="text-gray-400">/</span>
+                <a href="{% url 'investors:home' %}" class="text-gray-600 hover:text-gray-900 transition-colors">Investors</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-900 font-medium">Financial Reports</span>
+            </nav>
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                Financial Reports
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl">
+                Access our comprehensive financial information including annual reports, quarterly results, earnings releases, and regulatory filings.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links -->
+<section class="py-12 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="{% url 'investors:annual_reports' %}" class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors">
+                    <div class="text-lg font-bold text-gray-900 mb-2">Annual Reports</div>
+                    <p class="text-sm text-gray-600">10-K and yearly financials</p>
+                </a>
+                <a href="{% url 'investors:quarterly_results' %}" class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors">
+                    <div class="text-lg font-bold text-gray-900 mb-2">Quarterly Results</div>
+                    <p class="text-sm text-gray-600">10-Q and quarterly data</p>
+                </a>
+                <a href="{% url 'investors:earnings_releases' %}" class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors">
+                    <div class="text-lg font-bold text-gray-900 mb-2">Earnings Releases</div>
+                    <p class="text-sm text-gray-600">Press releases and announcements</p>
+                </a>
+                <a href="{% url 'investors:sec_filings' %}" class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors">
+                    <div class="text-lg font-bold text-gray-900 mb-2">SEC Filings</div>
+                    <p class="text-sm text-gray-600">Regulatory filings</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Annual Reports -->
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Annual Reports</h2>
+                <a href="{% url 'investors:annual_reports' %}" class="text-gray-900 font-semibold text-sm flex items-center hover:underline">
+                    View All
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for report in annual_reports %}
+                <div class="bg-white border border-gray-200 p-6 hover:border-gray-900 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-gray-900 rounded-md flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-500">FY {{ report.fiscal_year }}</div>
+                            <div class="font-bold text-gray-900">{{ report.title }}</div>
+                        </div>
+                    </div>
+                    {% if report.summary %}
+                    <p class="text-sm text-gray-600 mb-4">{{ report.summary|truncatewords:20 }}</p>
+                    {% endif %}
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                        <span class="text-xs text-gray-500">{{ report.published_date|date:"M d, Y" }}</span>
+                        {% if report.report_file %}
+                        <a href="{{ report.report_file.url }}" class="text-gray-900 font-semibold text-sm flex items-center">
+                            Download PDF
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-span-3 text-center py-12 text-gray-500">
+                    <p>No annual reports available at this time.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Quarterly Reports -->
+<section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Quarterly Results</h2>
+                <a href="{% url 'investors:quarterly_results' %}" class="text-gray-900 font-semibold text-sm flex items-center hover:underline">
+                    View All
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full bg-white border border-gray-200">
+                    <thead>
+                        <tr class="bg-gray-900 text-white">
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Period</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Revenue</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Net Income</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">EPS</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">Date</th>
+                            <th class="px-6 py-4 text-right text-sm font-semibold">Download</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {% for report in quarterly_reports %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-900">{{ report.fiscal_quarter }} {{ report.fiscal_year }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ report.revenue|default:"-" }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ report.net_income|default:"-" }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ report.eps|default:"-" }}</td>
+                            <td class="px-6 py-4 text-gray-500 text-sm">{{ report.published_date|date:"M d, Y" }}</td>
+                            <td class="px-6 py-4 text-right">
+                                {% if report.report_file %}
+                                <a href="{{ report.report_file.url }}" class="text-gray-900 font-semibold text-sm hover:underline">PDF</a>
+                                {% else %}
+                                <span class="text-gray-400">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="px-6 py-12 text-center text-gray-500">No quarterly reports available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SEC Filings Preview -->
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Recent SEC Filings</h2>
+                <a href="{% url 'investors:sec_filings' %}" class="text-gray-900 font-semibold text-sm flex items-center hover:underline">
+                    View All
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="space-y-4">
+                {% for filing in sec_filings %}
+                <div class="flex items-center justify-between p-6 bg-white border border-gray-200 hover:border-gray-900 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <span class="px-3 py-1 bg-gray-900 text-white text-xs font-bold rounded">{{ filing.filing_type }}</span>
+                        <div>
+                            <div class="font-medium text-gray-900">{{ filing.title }}</div>
+                            <div class="text-sm text-gray-500">{{ filing.filing_date|date:"M d, Y" }}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        {% if filing.external_url %}
+                        <a href="{{ filing.external_url }}" target="_blank" class="text-gray-600 hover:text-gray-900 text-sm font-medium">SEC EDGAR</a>
+                        {% endif %}
+                        {% if filing.filing_file %}
+                        <a href="{{ filing.filing_file.url }}" class="text-gray-900 font-semibold text-sm">Download</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-12 text-gray-500">
+                    <p>No SEC filings available at this time.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

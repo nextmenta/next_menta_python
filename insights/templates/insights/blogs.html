@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}NextMenta Blog{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="bg-white py-16 lg:py-24 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">Our Blog</h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Insights, updates, and stories from the team at NextMenta.
+        </p>
+    </div>
+</section>
+
+<!-- Featured Blog -->
+{% if featured_blogs %}
+<section class="py-12 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                {% with post=featured_blogs.0 %}
+                <div class="aspect-[4/3] bg-gray-200 rounded-lg overflow-hidden">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" class="w-full h-full object-cover">
+                    {% endif %}
+                </div>
+                <div>
+                    <div class="text-sm font-bold text-blue-600 uppercase tracking-wider mb-2">Featured</div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4 hover:text-blue-600">
+                        <a href="#">{{ post.title }}</a>
+                    </h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">{{ post.excerpt }}</p>
+
+                    <div class="flex items-center gap-3">
+                        {% if post.author.photo %}
+                        <img src="{{ post.author.photo.url }}" class="w-10 h-10 rounded-full">
+                        {% else %}
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        {% endif %}
+                        <div class="text-sm">
+                            <div class="font-bold text-gray-900">{{ post.author.name }}</div>
+                            <div class="text-gray-500">{{ post.published_date|date:"M d, Y" }} • {{ post.read_time }}
+                                min read</div>
+                        </div>
+                    </div>
+                </div>
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Blog List -->
+<section class="py-16 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                {% for post in blogs %}
+                <article class="flex flex-col group">
+                    <a href="#" class="block aspect-video bg-gray-100 rounded-lg overflow-hidden mb-6">
+                        {% if post.featured_image %}
+                        <img src="{{ post.featured_image.url }}"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        {% endif %}
+                    </a>
+
+                    <div class="flex items-center gap-2 mb-3 text-xs font-bold text-blue-600 uppercase tracking-wider">
+                        {{ post.category.name }}
+                    </div>
+
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+                        <a href="#">{{ post.title }}</a>
+                    </h3>
+
+                    <p class="text-gray-600 mb-4 line-clamp-3 flex-1 leading-relaxed">{{ post.excerpt }}</p>
+
+                    <div class="flex items-center gap-2 text-sm text-gray-500 mt-auto pt-4 border-t border-gray-100">
+                        <div class="font-medium text-gray-900">{{ post.author.name }}</div>
+                        <div>•</div>
+                        <div>{{ post.published_date|date:"M d" }}</div>
+                        <div>•</div>
+                        <div>{{ post.read_time }} min read</div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

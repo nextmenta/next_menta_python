@@ -1,0 +1,1232 @@
+<!-- Top News Bar -->
+<div id="topNewsBar" class="bg-gray-900 text-white relative z-[101] border-b border-gray-800">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between py-3 gap-4">
+            <!-- News Content -->
+            <div class="flex items-center flex-1 min-w-0 gap-4">
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <span class="text-[10px] uppercase tracking-wider font-semibold text-gray-400">News</span>
+                    <span class="h-3 w-px bg-gray-700"></span>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-200 truncate sm:whitespace-normal">
+                    NextMenta announces new AI-powered solutions for enterprise digital transformation
+                </p>
+            </div>
+
+            <!-- Action Links -->
+            <div class="flex items-center gap-4 flex-shrink-0">
+                <a href="{% url 'insights:news' %}"
+                    class="text-xs sm:text-sm text-white hover:text-gray-300 font-medium transition-colors whitespace-nowrap hidden sm:inline-block">
+                    Read More
+                </a>
+                <a href="{% url 'insights:news' %}"
+                    class="text-xs sm:text-sm text-white hover:text-gray-300 font-medium transition-colors whitespace-nowrap sm:hidden">
+                    More
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header class="sticky top-0 z-50 bg-white border-b border-gray-200" style="z-index: 50;">
+    <!-- Main Header -->
+    <div class="max-w-[1920px] mx-auto">
+        <div class="flex items-center justify-between h-16 lg:h-18 px-4 sm:px-6 lg:px-8 xl:px-12">
+
+            <!-- Left Side - Logo + Menu Button -->
+            <div class="flex items-center gap-4 lg:gap-6">
+                <!-- Logo -->
+                <a href="{% url 'home:index' %}" class="flex items-center gap-2.5 flex-shrink-0 group">
+                    <div
+                        class="h-9 w-9 lg:h-10 lg:w-10 bg-gradient-to-br from-purple-600 to-blue-600 rounded flex items-center justify-center transition-all duration-200 group-hover:scale-105">
+                        <span class="text-white font-bold text-lg lg:text-xl">N</span>
+                    </div>
+                    <span
+                        class="text-xl lg:text-2xl font-bold text-gray-900 hidden sm:block tracking-tight">NextMenta</span>
+                </a>
+
+                <!-- Menu Button - Shows on both Desktop and Mobile -->
+                <button id="menuBtn"
+                    class="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-all duration-200 rounded-md lg:hidden"
+                    aria-label="Menu">
+                    <svg id="menuIcon" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="closeIcon" class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center justify-center flex-1 px-8">
+                <div class="flex items-center gap-1">
+                    <a href="{% url 'services:home' %}"
+                        class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors duration-200 rounded-md hover:bg-gray-50">
+                        Services
+                    </a>
+                    <a href="{% url 'industries:home' %}"
+                        class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors duration-200 rounded-md hover:bg-gray-50">
+                        Industries
+                    </a>
+                    <a href="{% url 'insights:home' %}"
+                        class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors duration-200 rounded-md hover:bg-gray-50">
+                        Insights
+                    </a>
+                    <a href="{% url 'about:home' %}"
+                        class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors duration-200 rounded-md hover:bg-gray-50">
+                        About
+                    </a>
+                    <a href="{% url 'careers:home' %}"
+                        class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors duration-200 rounded-md hover:bg-gray-50">
+                        Careers
+                    </a>
+                    <a href="{% url 'investors:home' %}"
+                        class="px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors duration-200 rounded-md hover:bg-gray-50">
+                        Investors
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Right Side Actions -->
+            <div class="flex items-center gap-3 lg:gap-4">
+                <!-- Search -->
+                <button id="searchBtn"
+                    class="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-all duration-200 rounded-md"
+                    aria-label="Search">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+
+                <!-- Language Selector -->
+                <div class="hidden lg:block">
+                    <select
+                        class="text-sm border-none bg-transparent text-gray-600 hover:text-gray-900 focus:ring-0 cursor-pointer transition-colors font-medium py-2 px-2 rounded-md hover:bg-gray-50">
+                        <option>EN</option>
+                        <option>DE</option>
+                        <option>FR</option>
+                        <option>AR</option>
+                    </select>
+                </div>
+
+                <!-- Contact Us Button -->
+                <a href="{% url 'home:contact' %}"
+                    class="hidden lg:inline-flex items-center px-6 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-md hover:bg-gray-800 transition-all duration-200">
+                    Contact Us
+                </a>
+
+                {% if user.is_authenticated %}
+                <a href="{% url 'users:dashboard' %}"
+                    class="hidden lg:inline-flex items-center px-6 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-md hover:bg-blue-700 transition-all duration-200 ml-2">
+                    Dashboard
+                </a>
+                {% else %}
+                <a href="{% url 'account_login' %}"
+                    class="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors duration-200 ml-2">
+                    Log in
+                </a>
+                <a href="{% url 'account_signup' %}"
+                    class="hidden lg:inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors duration-200 ml-2">
+                    Sign up
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Drawer Overlay -->
+<div id="drawerOverlay"
+    class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[99998] transition-opacity duration-300 invisible pointer-events-none opacity-0">
+</div>
+
+<!-- Side Drawer -->
+<div id="sideDrawer"
+    class="fixed top-0 left-0 h-full w-full bg-white shadow-2xl z-[99999] transform -translate-x-full transition-transform duration-300 ease-out overflow-y-auto invisible pointer-events-none">
+    <!-- Drawer Header -->
+    <div
+        class="sticky top-0 bg-white border-b border-gray-100 px-5 lg:px-6 py-4 flex items-center justify-between z-10 shadow-sm">
+        <div class="flex items-center space-x-3">
+            <div
+                class="h-9 w-9 bg-gradient-to-br from-purple-600 to-blue-600 rounded-md flex items-center justify-center shadow-sm">
+                <span class="text-white font-bold text-lg">N</span>
+            </div>
+            <span class="text-lg font-bold text-gray-900 tracking-tight">NextMenta</span>
+        </div>
+        <button id="closeDrawer"
+            class="p-2 text-gray-600 hover:text-purple-600 hover:bg-gray-50 transition-all duration-200 rounded-md">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Drawer Content -->
+    <div class="px-6 lg:px-10 py-8 pb-12">
+        <!-- Home -->
+        <a href="{% url 'home:index' %}"
+            class="block py-4 px-0 text-lg font-semibold text-gray-900 hover:text-gray-700 mb-8 border-b border-gray-200 transition-colors">
+            Home
+        </a>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'users:dashboard' %}"
+            class="block py-4 px-0 text-lg font-semibold text-blue-600 hover:text-blue-700 mb-8 border-b border-gray-200 transition-colors">
+            Dashboard
+        </a>
+        {% else %}
+        <div class="flex flex-col gap-4 mb-8 border-b border-gray-200 pb-8">
+            <a href="{% url 'account_login' %}" class="block text-lg font-semibold text-gray-900 hover:text-gray-700">
+                Log in
+            </a>
+            <a href="{% url 'account_signup' %}" class="block text-lg font-semibold text-blue-600 hover:text-blue-700">
+                Sign up
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Grid Layout for Navigation Sections -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-16">
+
+            <!-- Services -->
+            <div class="space-y-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Services</h2>
+                    <a href="{% url 'services:home' %}"
+                        class="inline-block text-base font-semibold text-gray-700 hover:text-gray-900 transition-colors mb-6">View
+                        All Services →</a>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Strategy & Consulting</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'services:strategy_consulting' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Strategy
+                                Consulting</a>
+                            <a href="{% url 'services:digital_transformation' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Digital
+                                Transformation</a>
+                            <a href="{% url 'services:business_consulting' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Business
+                                Consulting</a>
+                            <a href="{% url 'services:enterprise_architecture' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Enterprise
+                                Architecture</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Engineering</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'services:engineering' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Engineering</a>
+                            <a href="{% url 'services:software_development' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Software
+                                Development</a>
+                            <a href="{% url 'services:platform_engineering' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Platform
+                                Engineering</a>
+                            <a href="{% url 'services:qa_testing' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">QA &
+                                Testing</a>
+                            <a href="{% url 'services:devops_engineering' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">DevOps
+                                Engineering</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Cloud Services</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'services:cloud_services' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Cloud
+                                Services</a>
+                            <a href="{% url 'services:cloud_migration' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Cloud
+                                Migration</a>
+                            <a href="{% url 'services:cloud_native' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Cloud
+                                Native</a>
+                            <a href="{% url 'services:cloud_security' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Cloud
+                                Security</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            AI & Data</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'services:ai_data' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">AI &
+                                Data</a>
+                            <a href="{% url 'services:machine_learning' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Machine
+                                Learning</a>
+                            <a href="{% url 'services:data_engineering' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Data
+                                Engineering</a>
+                            <a href="{% url 'services:analytics' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Analytics</a>
+                            <a href="{% url 'services:automation_rpa' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Automation
+                                & RPA</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Cybersecurity</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'services:cyber_security' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Cybersecurity</a>
+                            <a href="{% url 'services:risk_management' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Risk
+                                Management</a>
+                            <a href="{% url 'services:threat_detection' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Threat
+                                Detection</a>
+                            <a href="{% url 'services:identity_access' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Identity
+                                & Access</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Design & Experience</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'services:customer_experience' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Customer
+                                Experience</a>
+                            <a href="{% url 'services:ux_design' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">UX
+                                Design</a>
+                            <a href="{% url 'services:product_design' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Product
+                                Design</a>
+                            <a href="{% url 'services:branding' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Branding</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Managed Services</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'services:managed_services' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Managed
+                                Services</a>
+                            <a href="{% url 'services:it_support' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">IT
+                                Support</a>
+                            <a href="{% url 'services:infrastructure_management' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Infrastructure
+                                Management</a>
+                            <a href="{% url 'services:application_support' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Application
+                                Support</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Emerging Tech</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'services:emerging_tech' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Emerging
+                                Technologies</a>
+                            <a href="{% url 'services:blockchain' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Blockchain</a>
+                            <a href="{% url 'services:iot' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">IoT</a>
+                            <a href="{% url 'services:metaverse' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Metaverse</a>
+                            <a href="{% url 'services:robotics' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Robotics</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industries -->
+            <div class="space-y-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Industries</h2>
+                    <a href="{% url 'industries:home' %}"
+                        class="inline-block text-base font-semibold text-gray-700 hover:text-gray-900 transition-colors mb-6">View
+                        All Industries →</a>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Consumer & Retail</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'consumer' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Consumer</a>
+                            <a href="{% url 'industries:detail' 'retail' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Retail</a>
+                            <a href="{% url 'industries:detail' 'ecommerce' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">E-commerce</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Financial</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'financial-services' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Financial
+                                Services</a>
+                            <a href="{% url 'industries:detail' 'banking' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Banking</a>
+                            <a href="{% url 'industries:detail' 'insurance' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Insurance</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Healthcare</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'healthcare' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Healthcare</a>
+                            <a href="{% url 'industries:detail' 'life-sciences' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Life
+                                Sciences</a>
+                            <a href="{% url 'industries:detail' 'pharmaceuticals' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Pharmaceuticals</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Media & Entertainment</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'telecom-media' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Telecom &
+                                Media</a>
+                            <a href="{% url 'industries:detail' 'media-entertainment' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Media &
+                                Entertainment</a>
+                            <a href="{% url 'industries:detail' 'gaming-esports' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Gaming &
+                                Esports</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Manufacturing</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'manufacturing' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Manufacturing</a>
+                            <a href="{% url 'industries:detail' 'automotive' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Automotive</a>
+                            <a href="{% url 'industries:detail' 'aerospace' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Aerospace</a>
+                            <a href="{% url 'industries:detail' 'industrial-iot' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Industrial
+                                IoT</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Energy</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'energy' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Energy</a>
+                            <a href="{% url 'industries:detail' 'utilities' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Utilities</a>
+                            <a href="{% url 'industries:detail' 'sustainability' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Sustainability</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Transport & Logistics</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'travel-hospitality' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Travel &
+                                Hospitality</a>
+                            <a href="{% url 'industries:detail' 'transportation' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Transportation</a>
+                            <a href="{% url 'industries:detail' 'logistics-supply-chain' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Logistics
+                                & Supply Chain</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Public Sector</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'public-sector' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Public
+                                Sector</a>
+                            <a href="{% url 'industries:detail' 'government' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Government</a>
+                            <a href="{% url 'industries:detail' 'education' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Education</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Technology</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'software-hightech' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Software
+                                & High-Tech</a>
+                            <a href="{% url 'industries:detail' 'electronics' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Electronics</a>
+                            <a href="{% url 'industries:detail' 'saas' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">SaaS</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Real Estate</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'real-estate' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Real
+                                Estate</a>
+                            <a href="{% url 'industries:detail' 'construction' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Construction</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Food & Agriculture</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'agriculture' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Agriculture</a>
+                            <a href="{% url 'industries:detail' 'food-beverage' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Food &
+                                Beverage</a>
+                            <a href="{% url 'industries:detail' 'cpg' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">CPG</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Nonprofit</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'industries:detail' 'nonprofit' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Nonprofit
+                                & NGOs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insights -->
+            <div class="space-y-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Insights</h2>
+                    <a href="{% url 'insights:home' %}"
+                        class="inline-block text-base font-semibold text-gray-700 hover:text-gray-900 transition-colors mb-6">View
+                        All Insights →</a>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Content</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'insights:articles' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Articles</a>
+                            <a href="{% url 'insights:case_studies' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Case
+                                Studies</a>
+                            <a href="{% url 'insights:blogs' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Blogs</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Resources</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'insights:reports' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Reports</a>
+                            <a href="{% url 'insights:whitepapers' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Whitepapers</a>
+                            <a href="{% url 'insights:ebooks' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">eBooks</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Knowledge Base</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'insights:innovation' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Innovation</a>
+                            <a href="{% url 'insights:research' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Research</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Tech Insights</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'insights:tech_trends' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Tech
+                                Trends</a>
+                            <a href="{% url 'insights:digital_transformation' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Digital
+                                Transformation</a>
+                            <a href="{% url 'insights:ai_insights' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">AI
+                                Insights</a>
+                            <a href="{% url 'insights:cloud_insights' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Cloud
+                                Insights</a>
+                            <a href="{% url 'insights:cyber_security_insights' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Cybersecurity
+                                Insights</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Industry Sectors</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'insights:industry_insights' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Industry
+                                Insights</a>
+                            <a href="{% url 'insights:sector_financial' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Financial
+                                Sector</a>
+                            <a href="{% url 'insights:sector_healthcare' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Healthcare
+                                Sector</a>
+                            <a href="{% url 'insights:sector_retail' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Retail
+                                Sector</a>
+                            <a href="{% url 'insights:sector_public' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Public
+                                Sector</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Media</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'insights:podcasts' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Podcasts</a>
+                            <a href="{% url 'insights:videos' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Videos</a>
+                            <a href="{% url 'insights:webinars' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Webinars</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            More</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'insights:thought_leadership' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Thought
+                                Leadership</a>
+                            <a href="{% url 'insights:press_releases' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Press
+                                Releases</a>
+                            <a href="{% url 'insights:news' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">News</a>
+                            <a href="{% url 'insights:events' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Events</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About -->
+            <div class="space-y-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">About</h2>
+                    <a href="{% url 'about:home' %}"
+                        class="inline-block text-base font-semibold text-gray-700 hover:text-gray-900 transition-colors mb-6">About
+                        Us →</a>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Company Overview</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'about:who_we_are' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Who We
+                                Are</a>
+                            <a href="{% url 'about:our_story' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Our
+                                Story</a>
+                            <a href="{% url 'about:history' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">History</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Leadership</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'about:leadership' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Leadership</a>
+                            <a href="{% url 'about:board_of_directors' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Board of
+                                Directors</a>
+                            <a href="{% url 'about:governance' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Governance</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Culture & People</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'about:culture' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Culture</a>
+                            <a href="{% url 'about:life_at_company' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Life at
+                                Company</a>
+                            <a href="{% url 'about:diversity_inclusion' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Diversity
+                                & Inclusion</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Responsibility</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'about:corporate_responsibility' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Corporate
+                                Responsibility</a>
+                            <a href="{% url 'about:sustainability' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Sustainability</a>
+                            <a href="{% url 'about:community_impact' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Community
+                                Impact</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Compliance</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'about:ethics_and_compliance' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Ethics &
+                                Compliance</a>
+                            <a href="{% url 'about:code_of_conduct' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Code of
+                                Conduct</a>
+                            <a href="{% url 'about:privacy_compliance' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Privacy
+                                Compliance</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Recognition</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'about:awards' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Awards</a>
+                            <a href="{% url 'about:milestones' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Milestones</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Global Presence</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'about:locations' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Locations</a>
+                            <a href="{% url 'about:global_delivery_centers' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Global
+                                Delivery Centers</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Partnerships</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'about:partners' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Partners</a>
+                            <a href="{% url 'about:technology_alliances' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Technology
+                                Alliances</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            More</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'about:careers_overview' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Careers
+                                Overview</a>
+                            <a href="{% url 'about:talent_development' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Talent
+                                Development</a>
+                            <a href="{% url 'about:about_news' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">News</a>
+                            <a href="{% url 'about:press_resources' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Press
+                                Resources</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Careers -->
+            <div class="space-y-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Careers</h2>
+                    <a href="{% url 'careers:home' %}"
+                        class="inline-block text-base font-semibold text-gray-700 hover:text-gray-900 transition-colors mb-6">View
+                        All Careers →</a>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Job Listings</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'careers:jobs' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">All
+                                Jobs</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Career Paths</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'careers:career_paths' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Career
+                                Paths</a>
+                            <a href="{% url 'careers:engineering_careers' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Engineering
+                                Careers</a>
+                            <a href="{% url 'careers:design_careers' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Design
+                                Careers</a>
+                            <a href="{% url 'careers:consulting_careers' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Consulting
+                                Careers</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Early Careers</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'careers:internships' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Internships</a>
+                            <a href="{% url 'careers:graduate_programs' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Graduate
+                                Programs</a>
+                            <a href="{% url 'careers:student_opportunities' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Student
+                                Opportunities</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Global Hiring</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'careers:relocation' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Relocation</a>
+                            <a href="{% url 'careers:global_hiring' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Global
+                                Hiring</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Work Life</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'careers:life_at_company' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Life at
+                                Company</a>
+                            <a href="{% url 'careers:benefits' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Benefits</a>
+                            <a href="{% url 'careers:remote_work' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Remote
+                                Work</a>
+                            <a href="{% url 'careers:hybrid_work' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Hybrid
+                                Work</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Hiring Process</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'careers:how_we_hire' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">How We
+                                Hire</a>
+                            <a href="{% url 'careers:interview_tips' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Interview
+                                Tips</a>
+                            <a href="{% url 'careers:application_process' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Application
+                                Process</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Development</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'careers:learning_development' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Learning
+                                & Development</a>
+                            <a href="{% url 'careers:certification_programs' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Certification
+                                Programs</a>
+                            <a href="{% url 'careers:leadership_programs' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Leadership
+                                Programs</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Programs</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'careers:referral_program' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Referral
+                                Program</a>
+                            <a href="{% url 'careers:volunteer_programs' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Volunteer
+                                Programs</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Events</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'careers:hiring_events' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Hiring
+                                Events</a>
+                            <a href="{% url 'careers:career_fairs' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Career
+                                Fairs</a>
+                            <a href="{% url 'careers:career_webinars' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Career
+                                Webinars</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investors -->
+            <div class="space-y-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Investors</h2>
+                    <a href="{% url 'investors:home' %}"
+                        class="inline-block text-base font-semibold text-gray-700 hover:text-gray-900 transition-colors mb-6">Investors
+                        Home →</a>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Financial Reporting</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'investors:financials' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Financials</a>
+                            <a href="{% url 'investors:annual_reports' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Annual
+                                Reports</a>
+                            <a href="{% url 'investors:quarterly_results' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Quarterly
+                                Results</a>
+                            <a href="{% url 'investors:earnings_releases' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Earnings
+                                Releases</a>
+                            <a href="{% url 'investors:sec_filings' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">SEC
+                                Filings</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Stock Information</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'investors:stock' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Stock</a>
+                            <a href="{% url 'investors:stock_history' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Stock
+                                History</a>
+                            <a href="{% url 'investors:dividends' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Dividends</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Governance</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'investors:governance' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Governance</a>
+                            <a href="{% url 'investors:board_of_directors' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Board of
+                                Directors</a>
+                            <a href="{% url 'investors:board_committees' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Board
+                                Committees</a>
+                            <a href="{% url 'investors:corporate_policies' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Corporate
+                                Policies</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            ESG</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'investors:esg' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">ESG</a>
+                            <a href="{% url 'investors:sustainability_reports' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Sustainability
+                                Reports</a>
+                            <a href="{% url 'investors:csr' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">CSR</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Resources</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'investors:presentations' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Presentations</a>
+                            <a href="{% url 'investors:investor_resources' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Investor
+                                Resources</a>
+                            <a href="{% url 'investors:investor_faq' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">FAQ</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Events</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'investors:investor_events' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Investor
+                                Events</a>
+                            <a href="{% url 'investors:webcasts' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Webcasts</a>
+                            <a href="{% url 'investors:conference_calls' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Conference
+                                Calls</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 pb-1 border-b border-gray-200">
+                            Shareholder Services</h3>
+                        <div class="space-y-2.5 mt-3">
+                            <a href="{% url 'investors:shareholder_info' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Shareholder
+                                Info</a>
+                            <a href="{% url 'investors:transfer_agent' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Transfer
+                                Agent</a>
+                            <a href="{% url 'investors:shareholder_contacts' %}"
+                                class="block text-sm text-gray-700 hover:text-gray-900 transition-colors py-1">Shareholder
+                                Contacts</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Button -->
+        <div class="mt-12 pt-8 border-t-2 border-gray-200">
+            <a href="{% url 'home:contact' %}"
+                class="block w-full px-8 py-4 bg-gray-900 text-white text-base font-semibold rounded-md hover:bg-gray-800 text-center transition-colors shadow-sm hover:shadow-md">
+                Contact Us
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Search Overlay -->
+<div id="searchOverlay"
+    class="hidden fixed inset-0 bg-white z-[99999] flex items-start justify-center pt-24 sm:pt-32 px-4 invisible pointer-events-none opacity-0">
+    <div class="w-full max-w-3xl">
+        <div class="relative">
+            <input type="text" id="searchInput" placeholder="Search..."
+                class="w-full border-2 border-gray-200 rounded-lg px-6 py-4 sm:py-5 text-lg sm:text-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all"
+                autofocus />
+            <button id="closeSearch"
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-2xl sm:text-3xl transition-colors"
+                aria-label="Close search">
+                &times;
+            </button>
+        </div>
+        <div class="mt-4 text-sm text-gray-500 text-center">
+            Press ESC to close
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const menuBtn = document.getElementById('menuBtn');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeIcon = document.getElementById('closeIcon');
+        const drawer = document.getElementById('sideDrawer');
+        const overlay = document.getElementById('drawerOverlay');
+
+        // Drawer Functions
+        function openDrawer() {
+            if (drawer && overlay) {
+                drawer.classList.remove('-translate-x-full', 'invisible', 'pointer-events-none');
+                drawer.classList.add('visible', 'pointer-events-auto');
+                overlay.classList.remove('hidden', 'invisible', 'pointer-events-none', 'opacity-0');
+                overlay.classList.add('visible', 'pointer-events-auto', 'opacity-100');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeDrawer() {
+            if (drawer && overlay) {
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    drawer.classList.add('invisible', 'pointer-events-none');
+                    drawer.classList.remove('visible', 'pointer-events-auto');
+                }, 300);
+                overlay.classList.add('hidden', 'invisible', 'pointer-events-none', 'opacity-0');
+                overlay.classList.remove('visible', 'pointer-events-auto', 'opacity-100');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Menu Button Toggle
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                if (drawer.classList.contains('-translate-x-full')) {
+                    openDrawer();
+                    if (menuIcon) menuIcon.classList.add('hidden');
+                    if (closeIcon) closeIcon.classList.remove('hidden');
+                } else {
+                    closeDrawer();
+                    if (menuIcon) menuIcon.classList.remove('hidden');
+                    if (closeIcon) closeIcon.classList.add('hidden');
+                }
+            });
+        }
+
+        // Close Drawer Button
+        const closeDrawerBtn = document.getElementById('closeDrawer');
+        if (closeDrawerBtn) {
+            closeDrawerBtn.addEventListener('click', () => {
+                closeDrawer();
+                if (menuIcon) menuIcon.classList.remove('hidden');
+                if (closeIcon) closeIcon.classList.add('hidden');
+            });
+        }
+
+        // Close drawer when clicking overlay
+        if (overlay) {
+            overlay.addEventListener('click', () => {
+                closeDrawer();
+                if (menuIcon) menuIcon.classList.remove('hidden');
+                if (closeIcon) closeIcon.classList.add('hidden');
+            });
+        }
+
+        // Close drawer on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (drawer && !drawer.classList.contains('-translate-x-full')) {
+                    closeDrawer();
+                    if (menuIcon) menuIcon.classList.remove('hidden');
+                    if (closeIcon) closeIcon.classList.add('hidden');
+                }
+            }
+        });
+
+        // Drawer Dropdown Toggles - Removed (all links now visible by default)
+
+        // Close drawer when clicking on a link
+        document.querySelectorAll('#sideDrawer a').forEach(link => {
+            link.addEventListener('click', () => {
+                closeDrawer();
+                if (menuIcon) menuIcon.classList.remove('hidden');
+                if (closeIcon) closeIcon.classList.add('hidden');
+            });
+        });
+
+        // Search Overlay Toggle
+        const searchBtn = document.getElementById('searchBtn');
+        const searchOverlay = document.getElementById('searchOverlay');
+        const closeSearch = document.getElementById('closeSearch');
+        const searchInput = document.getElementById('searchInput');
+
+        if (searchBtn && searchOverlay) {
+            searchBtn.addEventListener('click', () => {
+                searchOverlay.classList.remove('hidden', 'invisible', 'pointer-events-none', 'opacity-0');
+                searchOverlay.classList.add('visible', 'pointer-events-auto', 'opacity-100');
+                if (searchInput) searchInput.focus();
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        if (closeSearch && searchOverlay) {
+            closeSearch.addEventListener('click', () => {
+                searchOverlay.classList.add('hidden', 'invisible', 'pointer-events-none', 'opacity-0');
+                searchOverlay.classList.remove('visible', 'pointer-events-auto', 'opacity-100');
+                document.body.style.overflow = '';
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && searchOverlay && !searchOverlay.classList.contains('hidden')) {
+                searchOverlay.classList.add('hidden', 'invisible', 'pointer-events-none', 'opacity-0');
+                searchOverlay.classList.remove('visible', 'pointer-events-auto', 'opacity-100');
+                document.body.style.overflow = '';
+            }
+        });
+
+        if (searchOverlay) {
+            searchOverlay.addEventListener('click', (e) => {
+                if (e.target === searchOverlay) {
+                    searchOverlay.classList.add('hidden', 'invisible', 'pointer-events-none', 'opacity-0');
+                    searchOverlay.classList.remove('visible', 'pointer-events-auto', 'opacity-100');
+                    document.body.style.overflow = '';
+                }
+            });
+        }
+    });
+</script>

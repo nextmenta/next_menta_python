@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}Our Culture - {{ company.name|default:"NextMenta" }}{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-white pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0); background-size: 40px 40px;"></div>
+    
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-8" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-2 text-sm">
+                        <li><a href="{% url 'home:index' %}" class="text-gray-600 hover:text-gray-900">Home</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li><a href="{% url 'about:home' %}" class="text-gray-600 hover:text-gray-900">About</a></li>
+                        <li><span class="mx-2 text-gray-400">/</span></li>
+                        <li class="text-gray-900 font-medium">Culture</li>
+                    </ol>
+                </nav>
+                
+                <!-- Hero Content -->
+                <div class="space-y-6">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                        Our Culture
+                    </h1>
+                    
+                    <p class="text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-3xl font-light">
+                        A workplace where innovation thrives, collaboration flourishes, and every voice matters.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Culture Values -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What Defines Us</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Our culture is built on principles that guide how we work, collaborate, and grow together.</p>
+            </div>
+            
+            {% if culture_values %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for value in culture_values %}
+                <div class="bg-gray-50 p-8 rounded-lg border border-gray-200 hover:border-gray-900 transition-colors">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        {% if value.icon %}
+                        <span class="text-2xl">{{ value.icon }}</span>
+                        {% else %}
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                        {% endif %}
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ value.title }}</h3>
+                    <p class="text-gray-600 leading-relaxed">{{ value.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-lg border border-gray-200">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Collaboration</h3>
+                    <p class="text-gray-600">We believe great ideas come from working together across teams, disciplines, and geographies.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-lg border border-gray-200">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Innovation</h3>
+                    <p class="text-gray-600">We encourage bold thinking and creative problem-solving to drive meaningful change.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-lg border border-gray-200">
+                    <div class="w-14 h-14 bg-gray-900 rounded-md flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Integrity</h3>
+                    <p class="text-gray-600">We do the right thing, even when no one is watching. Trust is the foundation of everything we do.</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Employee Benefits -->
+<section class="py-16 lg:py-24 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Benefits & Perks</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">We invest in our people with comprehensive benefits designed to support your whole life.</p>
+            </div>
+            
+            {% if benefits %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for benefit in benefits %}
+                <div class="bg-white p-6 rounded-lg border border-gray-200 text-center">
+                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        {% if benefit.icon %}
+                        <span class="text-xl">{{ benefit.icon }}</span>
+                        {% else %}
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        {% endif %}
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">{{ benefit.title }}</h3>
+                    <p class="text-sm text-gray-600">{{ benefit.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg border border-gray-200 text-center">
+                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-xl">🏥</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Health & Wellness</h3>
+                    <p class="text-sm text-gray-600">Comprehensive medical, dental, and vision coverage.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-gray-200 text-center">
+                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-xl">🎓</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Learning & Development</h3>
+                    <p class="text-sm text-gray-600">Training programs and education reimbursement.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-gray-200 text-center">
+                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-xl">🏠</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Flexible Work</h3>
+                    <p class="text-sm text-gray-600">Remote work options and flexible schedules.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-gray-200 text-center">
+                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-xl">🏖️</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Time Off</h3>
+                    <p class="text-sm text-gray-600">Generous PTO and paid holidays.</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 lg:py-24 bg-gray-900 text-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Join Our Team</h2>
+            <p class="text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Be part of a culture that values innovation, collaboration, and your personal growth.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'about:careers_overview' %}" class="px-8 py-4 bg-white text-gray-900 rounded-md font-semibold hover:bg-gray-100">
+                    View Careers
+                </a>
+                <a href="{% url 'about:life_at_company' %}" class="px-8 py-4 border-2 border-white text-white rounded-md font-semibold hover:bg-white/10">
+                    Life at {{ company.name|default:"NextMenta" }}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

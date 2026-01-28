@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="bg-gray-900 text-white py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Open Positions</h1>
+            <p class="text-xl text-gray-300">
+                Explore {{ total_jobs }} open position{{ total_jobs|pluralize }} across our global offices. Find your
+                perfect role.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Filters Section -->
+<section class="bg-white border-b border-gray-200 sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <form method="get" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Category Filter -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                <select name="category"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-gray-900 focus:border-transparent">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                    <option value="{{ category.slug }}" {% if request.GET.category == category.slug %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Location Filter -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                <select name="location"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-gray-900 focus:border-transparent">
+                    <option value="">All Locations</option>
+                    {% for location in locations %}
+                    <option value="{{ location.id }}" {% if request.GET.location == location.id|stringformat:"s" %}selected{% endif %}>
+                        {{ location }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Employment Type Filter -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Type</label>
+                <select name="type"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-gray-900 focus:border-transparent">
+                    <option value="">All Types</option>
+                    <option value="full_time" {% if request.GET.type == 'full_time' %}selected{% endif %}>Full-time
+                    </option>
+                    <option value="part_time" {% if request.GET.type == 'part_time' %}selected{% endif %}>Part-time
+                    </option>
+                    <option value="contract" {% if request.GET.type == 'contract' %}selected{% endif %}>Contract</option>
+                    <option value="internship" {% if request.GET.type == 'internship' %}selected{% endif %}>Internship
+                    </option>
+                    <option value="graduate" {% if request.GET.type == 'graduate' %}selected{% endif %}>Graduate Program
+                    </option>
+                </select>
+            </div>
+
+            <!-- Experience Level Filter -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Experience</label>
+                <select name="level"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-gray-900 focus:border-transparent">
+                    <option value="">All Levels</option>
+                    <option value="entry" {% if request.GET.level == 'entry' %}selected{% endif %}>Entry Level</option>
+                    <option value="mid" {% if request.GET.level == 'mid' %}selected{% endif %}>Mid Level</option>
+                    <option value="senior" {% if request.GET.level == 'senior' %}selected{% endif %}>Senior Level</option>
+                    <option value="lead" {% if request.GET.level == 'lead' %}selected{% endif %}>Lead/Principal</option>
+                    <option value="executive" {% if request.GET.level == 'executive' %}selected{% endif %}>Executive
+                    </option>
+                </select>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="md:col-span-4 flex gap-4">
+                <button type="submit"
+                    class="px-6 py-2 bg-gray-900 text-white font-semibold rounded-md hover:bg-gray-800">
+                    Apply Filters
+                </button>
+                <a href="{% url 'careers:jobs' %}"
+                    class="px-6 py-2 bg-white text-gray-900 font-semibold rounded-md border-2 border-gray-900 hover:bg-gray-50">
+                    Clear Filters
+                </a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Jobs List Section -->
+<section class="py-12 lg:py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if jobs %}
+        <div class="space-y-4">
+            {% for job in jobs %}
+            <a href="{% url 'careers:job_detail' job.slug %}"
+                class="block bg-white border border-gray-200 p-6 hover:border-gray-900 hover:shadow-lg transition-all group">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <h3 class="text-2xl font-bold text-gray-900 group-hover:text-gray-700">{{ job.title }}</h3>
+                            {% if job.is_featured %}
+                            <span
+                                class="inline-block px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-semibold rounded">
+                                Featured
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <div class="flex flex-wrap gap-4 text-sm text-gray-600 mb-4">
+                            <span class="flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                {{ job.category.name }}
+                            </span>
+                            <span class="flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                {{ job.location }}
+                            </span>
+                            <span class="flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                {{ job.get_employment_type_display }}
+                            </span>
+                            <span class="flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                </svg>
+                                {{ job.get_experience_level_display }}
+                            </span>
+                        </div>
+
+                        <p class="text-gray-700 line-clamp-2">{{ job.description|striptags|truncatewords:30 }}</p>
+                    </div>
+
+                    <div class="mt-4 lg:mt-0 lg:ml-6 flex flex-col items-start lg:items-end">
+                        <span class="inline-flex items-center text-gray-900 font-semibold mb-2">
+                            View Details
+                            <svg class="w-5 h-5 ml-1 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </span>
+                        <span class="text-sm text-gray-500">Posted {{ job.posted_date|date:"M d, Y" }}</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-16">
+            <svg class="w-24 h-24 mx-auto text-gray-300 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">No jobs found</h3>
+            <p class="text-gray-600 mb-8">Try adjusting your filters or check back later for new opportunities.</p>
+            <a href="{% url 'careers:jobs' %}"
+                class="inline-flex items-center px-6 py-3 bg-gray-900 text-white font-semibold rounded-md hover:bg-gray-800">
+                Clear All Filters
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 bg-white border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gray-50 rounded-2xl p-8 lg:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Don't See the Right Role?</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        We're always looking for talented individuals. Submit your resume and we'll keep you in mind for
+                        future opportunities.
+                    </p>
+                    <a href="{% url 'home:contact' %}"
+                        class="inline-flex items-center px-6 py-3 bg-gray-900 text-white font-semibold rounded-md hover:bg-gray-800">
+                        Submit Your Resume
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="{% url 'careers:how_we_hire' %}"
+                        class="bg-white border border-gray-200 p-6 rounded-lg hover:border-gray-900 transition-all">
+                        <div class="text-3xl mb-3">📋</div>
+                        <h3 class="font-bold text-gray-900 mb-2">How We Hire</h3>
+                        <p class="text-sm text-gray-600">Learn about our process</p>
+                    </a>
+                    <a href="{% url 'careers:benefits' %}"
+                        class="bg-white border border-gray-200 p-6 rounded-lg hover:border-gray-900 transition-all">
+                        <div class="text-3xl mb-3">🎁</div>
+                        <h3 class="font-bold text-gray-900 mb-2">Benefits</h3>
+                        <p class="text-sm text-gray-600">See what we offer</p>
+                    </a>
+                    <a href="{% url 'careers:life_at_company' %}"
+                        class="bg-white border border-gray-200 p-6 rounded-lg hover:border-gray-900 transition-all">
+                        <div class="text-3xl mb-3">🏢</div>
+                        <h3 class="font-bold text-gray-900 mb-2">Life at NextMenta</h3>
+                        <p class="text-sm text-gray-600">Our culture & values</p>
+                    </a>
+                    <a href="{% url 'careers:hiring_events' %}"
+                        class="bg-white border border-gray-200 p-6 rounded-lg hover:border-gray-900 transition-all">
+                        <div class="text-3xl mb-3">📅</div>
+                        <h3 class="font-bold text-gray-900 mb-2">Events</h3>
+                        <p class="text-sm text-gray-600">Meet us in person</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>
+{% endblock %}

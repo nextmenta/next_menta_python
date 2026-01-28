@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}Case Studies - NextMenta Insights{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-gray-900 text-white pt-20 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0 bg-gray-800 opacity-50"></div>
+    <!-- Simple abstract pattern -->
+    <div class="absolute inset-0 z-0">
+        <svg class="absolute right-0 bottom-0 h-full w-1/2 text-gray-800 opacity-20 transform translate-x-1/4"
+            viewBox="0 0 100 100" fill="currentColor" preserveAspectRatio="none">
+            <polygon points="50,0 100,0 100,100 0,100" />
+        </svg>
+    </div>
+
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center space-x-2 text-sm mb-6 text-gray-400" aria-label="Breadcrumb">
+                <a href="{% url 'home:index' %}" class="hover:text-white transition-colors">Home</a>
+                <span>/</span>
+                <a href="{% url 'insights:home' %}" class="hover:text-white transition-colors">Insights</a>
+                <span>/</span>
+                <span class="text-white font-medium">Case Studies</span>
+            </nav>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+                Customer Success Stories
+            </h1>
+            <p class="text-xl text-gray-300 max-w-3xl">
+                See how leading organizations are transforming their businesses with NextMenta's solutions. Real
+                challenges, real solutions, real results.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Industry Filter -->
+<div class="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-2 overflow-x-auto py-4 no-scrollbar">
+                <span class="text-sm font-bold text-gray-500 uppercase mr-2 text-xs tracking-wider">Filter by:</span>
+                <a href="{% url 'insights:case_studies' %}"
+                    class="px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors {% if not selected_industry %}bg-gray-900 text-white{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}">
+                    All Industries
+                </a>
+                {% for ind in industries %}
+                <a href="?industry={{ ind }}"
+                    class="px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors {% if selected_industry == ind %}bg-gray-900 text-white{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}">
+                    {{ ind }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Case Studies -->
+{% if featured_case_studies %}
+<section class="py-16 bg-gray-50">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">Featured Success Stories</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {% for case in featured_case_studies %}
+                <div
+                    class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col h-full border border-gray-100">
+                    <a href="{% if case.slug %}{% url 'insights:case_study_detail_slug' case.slug %}{% else %}{% url 'insights:case_study_detail' case.id %}{% endif %}"
+                        class="aspect-[16/9] bg-gray-200 relative overflow-hidden group">
+                        {% if case.featured_image %}
+                        <img src="{{ case.featured_image.url }}" alt="{{ case.title }}"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        {% endif %}
+                        <div
+                            class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-xs font-bold uppercase tracking-wider text-gray-900">
+                            {{ case.industry }}
+                        </div>
+                    </a>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            {% if case.client_logo %}
+                            <img src="{{ case.client_logo.url }}" alt="{{ case.client_name }}"
+                                class="h-8 w-auto object-contain">
+                            {% else %}
+                            <span class="text-gray-500 font-bold uppercase text-sm tracking-widest">{{ case.client_name
+                                }}</span>
+                            {% endif %}
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4 hover:text-blue-600 transition-colors">
+                            <a
+                                href="{% if case.slug %}{% url 'insights:case_study_detail_slug' case.slug %}{% else %}{% url 'insights:case_study_detail' case.id %}{% endif %}">
+                                {{ case.title }}
+                            </a>
+                        </h3>
+
+                        <div class="grid grid-cols-3 gap-4 mb-6 pt-6 border-t border-gray-100">
+                            {% if case.metric_1_value %}
+                            <div>
+                                <div class="text-2xl font-bold text-blue-600">{{ case.metric_1_value }}</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wide">{{ case.metric_1_label }}
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if case.metric_2_value %}
+                            <div>
+                                <div class="text-2xl font-bold text-blue-600">{{ case.metric_2_value }}</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wide">{{ case.metric_2_label }}
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if case.metric_3_value %}
+                            <div>
+                                <div class="text-2xl font-bold text-blue-600">{{ case.metric_3_value }}</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wide">{{ case.metric_3_label }}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <a href="{% if case.slug %}{% url 'insights:case_study_detail_slug' case.slug %}{% else %}{% url 'insights:case_study_detail' case.id %}{% endif %}"
+                            class="mt-auto inline-flex items-center text-gray-900 font-semibold hover:text-blue-600">
+                            Read Success Story
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- All Case Studies -->
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">
+                {% if selected_industry %}
+                {{ selected_industry }} Case Studies
+                {% else %}
+                All Success Stories
+                {% endif %}
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for case in case_studies %}
+                <article
+                    class="group border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                    <a href="{% if case.slug %}{% url 'insights:case_study_detail_slug' case.slug %}{% else %}{% url 'insights:case_study_detail' case.id %}{% endif %}"
+                        class="block aspect-[3/2] bg-gray-100 relative overflow-hidden">
+                        {% if case.featured_image %}
+                        <img src="{{ case.featured_image.url }}" alt="{{ case.title }}"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-gray-400">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        {% endif %}
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="bg-white/90 backdrop-blur-sm px-2 py-1 text-xs font-bold uppercase tracking-wider text-gray-800 rounded">{{
+                                case.industry }}</span>
+                        </div>
+                    </a>
+                    <div class="p-6">
+                        <div class="mb-3 text-sm font-semibold text-gray-500 uppercase tracking-widest">{{
+                            case.client_name }}</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+                            <a
+                                href="{% if case.slug %}{% url 'insights:case_study_detail_slug' case.slug %}{% else %}{% url 'insights:case_study_detail' case.id %}{% endif %}">
+                                {{ case.title }}
+                            </a>
+                        </h3>
+
+                        {% if case.metric_1_value %}
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center gap-2">
+                            <span class="text-2xl font-bold text-gray-900">{{ case.metric_1_value }}</span>
+                            <span class="text-sm text-gray-500 leading-tight">{{ case.metric_1_label }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </article>
+                {% empty %}
+                <div class="col-span-full py-12 text-center border-2 border-dashed border-gray-200 rounded-lg">
+                    <p class="text-gray-500 text-lg">No case studies found matching criteria.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20 bg-gray-900 text-white">
+    <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to create your success story?</h2>
+            <p class="text-xl text-gray-300 mb-10">See how our expert team can help you achieve similar results.</p>
+            <a href="#"
+                class="inline-flex items-center px-8 py-4 bg-white text-gray-900 rounded-md font-bold hover:bg-gray-100 transition-colors">
+                Contact Sales
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3">
+                    </path>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
